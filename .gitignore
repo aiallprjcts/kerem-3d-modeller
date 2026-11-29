@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Test profiles & logs
+.kasapzade-test-chrome/
+shots/
+*.log
+*.err
+test.log
+test.err
+server.log
+server.err
+
+# Temporary files & OS caches
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.tmp
+
+# Cloned sub-repos
+.agents/agent-skills-repo/

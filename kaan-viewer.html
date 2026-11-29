@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<style>html,body{margin:0;overflow:hidden;background:#20282b}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/three.mjs"}}</script>
+</head>
+<body>
+<script type="module">
+import * as T from 'three';
+import { GLTFLoader } from '/GLTFLoader.js';
+import { RoomEnvironment } from '/RoomEnvironment.js';
+
+const renderer = new T.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+renderer.toneMapping = T.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.1;
+document.body.append(renderer.domElement);
+const scene = new T.Scene();
+scene.background = new T.Color(0x20282b);
+const pmrem = new T.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.06).texture;
+scene.add(new T.HemisphereLight(0xffffff, 0x53606b, 1.6));
+const sun = new T.DirectionalLight(0xfff0dd, 3);
+sun.position.set(-40, 60, 30);
+scene.add(sun);
+scene.add(new T.GridHelper(80, 40, 0x6d7b80, 0x39464b));
+const axes = new T.AxesHelper(8);
+scene.add(axes);
+
+const camera = new T.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 500);
+const gltf = await new GLTFLoader().loadAsync('/vehicles/kaan.glb');
+const model = gltf.scene;
+const clean = new URLSearchParams(location.search).get('clean') === '1';
+if (clean) {
+  model.traverse(object => {
+    if (object.isMesh && /^(ROKET_|Cylinder002)/i.test(object.material?.name ?? object.name)) object.visible = false;
+  });
+}
+scene.add(model);
+let box = new T.Box3().setFromObject(model);
+let size = box.getSize(new T.Vector3());
+const parts = [];
+const visibleBox = new T.Box3();
+model.updateMatrixWorld(true);
+model.traverse(object => {
+  if (!object.isMesh) return;
+  const partBox = new T.Box3().setFromObject(object);
+  if (object.visible && !object.material?.transparent) visibleBox.union(partBox);
+  parts.push({
+    name: object.name, visible: object.visible, transparent: Boolean(object.material?.transparent),
+    opacity: object.material?.opacity, material: object.material?.name,
+    min: partBox.min.toArray(), max: partBox.max.toArray(),
+  });
+});
+window.modelInfo = {
+  size: size.toArray(), min: box.min.toArray(), max: box.max.toArray(),
+  visibleMin: visibleBox.min.toArray(), visibleMax: visibleBox.max.toArray(),
+  parts: parts.sort((a, b) => a.min[1] - b.min[1]),
+};
+const center = box.getCenter(new T.Vector3());
+const radius = Math.max(size.x, size.y, size.z);
+camera.position.set(center.x + radius * 1.5, center.y + radius * 0.8, center.z + radius * 1.6);
+camera.lookAt(center);
+window.setView = name => {
+  if (name === 'front') camera.position.set(center.x, center.y + size.y * 0.5, center.z + radius * 1.8);
+  if (name === 'side') camera.position.set(center.x + radius * 1.8, center.y + size.y * 0.5, center.z);
+  if (name === 'top') camera.position.set(center.x, center.y + radius * 1.8, center.z + 0.01);
+  camera.lookAt(center);
+};
+renderer.setAnimationLoop(() => renderer.render(scene, camera));
+</script>
+</body>
+</html>

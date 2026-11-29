@@ -1,0 +1,9 @@
+{
+  "scripts": {
+    "start": "node start-game.mjs",
+    "test": "node check-drive.mjs"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  }
+}

@@ -1,0 +1,744 @@
+[
+  {
+    "id": "636550856174320",
+    "captured_at": 1757174503845,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.152969928919,
+        39.685957661948
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 207.6655823561
+  },
+  {
+    "id": "1536325817719211",
+    "captured_at": 1757174496854,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.151891288326,
+        39.686305728869
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 201.44007199462
+  },
+  {
+    "id": "4306909612871118",
+    "captured_at": 1757174497927,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.152003026149,
+        39.686267628179
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 196.44991492116
+  },
+  {
+    "id": "1054795549870980",
+    "captured_at": 1757174498860,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.1521413571,
+        39.68623117529
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 195.01627431725
+  },
+  {
+    "id": "563339996805555",
+    "captured_at": 1757174492879,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.151494915575,
+        39.68644944771
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 209.38569550693
+  },
+  {
+    "id": "1308226977513322",
+    "captured_at": 1757174557884,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.157147387978,
+        39.683950332308
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 211.44065872752
+  },
+  {
+    "id": "2990114997835003",
+    "captured_at": 1757174521823,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.155639805017,
+        39.684668974614
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 286.31736176021
+  },
+  {
+    "id": "3046489685519537",
+    "captured_at": 1757174561901,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.157864559646,
+        39.68359007906
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 210.23756937268
+  },
+  {
+    "id": "23958780450462402",
+    "captured_at": 1757174563830,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.158261415007,
+        39.683390372051
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 209.29841571929
+  },
+  {
+    "id": "1723341984985645",
+    "captured_at": 1757174567809,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.159132105259,
+        39.682957480891
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 211.01055674243
+  },
+  {
+    "id": "1985228005635157",
+    "captured_at": 1757174514869,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.154685815544,
+        39.68512008046
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 244.30758693616
+  },
+  {
+    "id": "1315976330116830",
+    "captured_at": 1757174519846,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.155641914795,
+        39.684667374809
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 295.76062832519
+  },
+  {
+    "id": "1213783873888877",
+    "captured_at": 1757174509788,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.153907143267,
+        39.685517756871
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 209.39536630465
+  },
+  {
+    "id": "1269205331354231",
+    "captured_at": 1757174507850,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.153618669878,
+        39.685662233633
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 210.59084974495
+  },
+  {
+    "id": "771573602174210",
+    "captured_at": 1757174518850,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.155642336901,
+        39.684666463447
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 301.71383928948
+  },
+  {
+    "id": "1420461282400576",
+    "captured_at": 1757174553839,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.156545442431,
+        39.68422420853
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 208.05084109633
+  },
+  {
+    "id": "1266375858559836",
+    "captured_at": 1757174512804,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.154344093497,
+        39.685308552195
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 210.10037137262
+  },
+  {
+    "id": "1464672454785341",
+    "captured_at": 1757174515837,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.154680986065,
+        39.685177355145
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 235.79853888555
+  },
+  {
+    "id": "820949830261857",
+    "captured_at": 1757174520786,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.155640482151,
+        39.68466819363
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 291.10970204195
+  },
+  {
+    "id": "1120840943349854",
+    "captured_at": 1757174550797,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.156183540023,
+        39.684386935864
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 208.83772846997
+  },
+  {
+    "id": "1584279682543924",
+    "captured_at": 1757174551867,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.156293604521,
+        39.684335440189
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 209.68991358032
+  },
+  {
+    "id": "3199715393515768",
+    "captured_at": 1757174555817,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.156827202911,
+        39.684096433782
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 208.20636004571
+  },
+  {
+    "id": "1738747856776900",
+    "captured_at": 1757174528875,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.155639044031,
+        39.68467055439
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 266.55536776997
+  },
+  {
+    "id": "1925283888324340",
+    "captured_at": 1757174527809,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.155639082384,
+        39.684670929345
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 266.87982726505
+  },
+  {
+    "id": "4036283426635226",
+    "captured_at": 1757174552837,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.156410376015,
+        39.684278957179
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 205.32057514426
+  },
+  {
+    "id": "1562199464749721",
+    "captured_at": 1757174547794,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.155638865858,
+        39.684667304479
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 261.47636279627
+  },
+  {
+    "id": "1345774610389518",
+    "captured_at": 1757174530878,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.155639020116,
+        39.684670006228
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 266.62814777909
+  },
+  {
+    "id": "1303444854834290",
+    "captured_at": 1757174499864,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.152291386035,
+        39.68619484369
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 198.52761068589
+  },
+  {
+    "id": "1477831983248710",
+    "captured_at": 1757174525905,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.155639361036,
+        39.684671021708
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 269.84886813686
+  },
+  {
+    "id": "2552515758444155",
+    "captured_at": 1757174501836,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.152628178419,
+        39.686095447499
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 205.18981344792
+  },
+  {
+    "id": "1970219560486628",
+    "captured_at": 1757174494856,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.151644392796,
+        39.686388624203
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 208.68121661694
+  },
+  {
+    "id": "657831243539569",
+    "captured_at": 1757174538865,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.155638974192,
+        39.684668805659
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 265.37570799118
+  },
+  {
+    "id": "1561117595299322",
+    "captured_at": 1757174495781,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.151797198065,
+        39.686310995817
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 213.29209710399
+  },
+  {
+    "id": "1967052707460601",
+    "captured_at": 1757174541845,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.155638989156,
+        39.684668508556
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 265.57768574698
+  },
+  {
+    "id": "761949489814960",
+    "captured_at": 1757174526831,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.15563903924,
+        39.684671354252
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 266.63989664255
+  },
+  {
+    "id": "1298721165224546",
+    "captured_at": 1757174562871,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.158064694716,
+        39.683494112357
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 205.05572198394
+  },
+  {
+    "id": "1089839956642455",
+    "captured_at": 1757174565875,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.158690107444,
+        39.683178240244
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 210.02945733338
+  },
+  {
+    "id": "747806618082906",
+    "captured_at": 1757174566841,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.158910252114,
+        39.68307035854
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 211.01055674243
+  },
+  {
+    "id": "1721748332561314",
+    "captured_at": 1757174559862,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.157487618754,
+        39.683774370083
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 209.96798611383
+  },
+  {
+    "id": "1276175337623318",
+    "captured_at": 1757174564868,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.158474962667,
+        39.683286232268
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 210.65449697975
+  },
+  {
+    "id": "759295316873076",
+    "captured_at": 1757174493846,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.151557365727,
+        39.686419173235
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 208.73967850599
+  },
+  {
+    "id": "1257764952793469",
+    "captured_at": 1757174516845,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.154758435125,
+        39.685080009744
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 235.72368584221
+  },
+  {
+    "id": "640671385760083",
+    "captured_at": 1757174513867,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.15446916805,
+        39.685247080443
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 210.45790291906
+  },
+  {
+    "id": "1282608609977855",
+    "captured_at": 1757174517815,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.155642021703,
+        39.68466514068
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 308.77614330311
+  },
+  {
+    "id": "24424712167183052",
+    "captured_at": 1757174505814,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.153311803349,
+        39.685804978525
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 208.68782613523
+  },
+  {
+    "id": "769537376048425",
+    "captured_at": 1757174522858,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.155639659449,
+        39.68466961178
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 280.92692014018
+  },
+  {
+    "id": "693820313731108",
+    "captured_at": 1757174511828,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.154202311765,
+        39.685376593771
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 209.48451129597
+  },
+  {
+    "id": "1119888846154583",
+    "captured_at": 1757174535863,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.155638986754,
+        39.6846691981
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 265.70200510476
+  },
+  {
+    "id": "1272107210778761",
+    "captured_at": 1757174523825,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.155639297434,
+        39.684670147281
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 277.39333036027
+  },
+  {
+    "id": "1961368181280592",
+    "captured_at": 1757174524793,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.155639172136,
+        39.68467062826
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 273.26242658211
+  },
+  {
+    "id": "640956575747907",
+    "captured_at": 1757174548860,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.156001718939,
+        39.684481598849
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 212.45950998755
+  },
+  {
+    "id": "774062601988520",
+    "captured_at": 1757174549835,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.156085176622,
+        39.684436753462
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 210.88674842419
+  },
+  {
+    "id": "760791120048032",
+    "captured_at": 1757174532888,
+    "computed_geometry": {
+      "type": "Point",
+      "coordinates": [
+        28.155639012619,
+        39.684669626005
+      ]
+    },
+    "is_pano": false,
+    "sequence": "EaxLy3X8O7ZD4TrJksRYhC",
+    "computed_compass_angle": 266.59425995778
+  }
+]

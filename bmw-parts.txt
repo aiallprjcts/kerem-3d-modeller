@@ -1,0 +1,3 @@
+﻿# abandoned_car_-_bmw_e30_sedan.glb
+/Sketchfab_model/BMW_E30_Abandoned.obj.cleaner.materialmerger.gles/Object_2	Object_0	wire_184228153	481.444,609.356,0.022	4325.958,1279.541,1759.886
+/Sketchfab_model/BMW_E30_Abandoned.obj.cleaner.materialmerger.gles/Object_3	Object_1	wire_184228153	513.502,618.699,7.519	4261.841,1292.061,1743.563

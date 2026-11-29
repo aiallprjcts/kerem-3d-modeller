@@ -1,0 +1,11 @@
+# Kepsut açık dünya oyunu için üretim promptu
+
+Mevcut Kepsut Sürüşü projesini, oyuncunun Balıkesir’in Kepsut ilçesini sokak görünümünden tanıyabildiği özgün bir açık dünya oyununa dönüştür. Kasapzade’den başla. GTA Vice City’nin akıcı araçtan inme ve çevrede dolaşma hissini, okunabilir üçüncü şahıs kamerasını ve yaşayan sokak ritmini kalite referansı olarak al. Görsel kimliği, karakterleri, sesleri ve görevleri Kepsut için özgün üret.
+
+Önceliği harita büyüklüğü yerine kısa, kesintisiz bir rota üzerinde tanınabilirliğe ver. OpenStreetMap’ten yol bağlantılarını ve bina tabanlarını al. Yüklenen fotoğrafları, kullanılabilir sokak çekimlerini ve yerel kurumların yayımladığı cephe görsellerini karşılaştır. Girişleri, katları, çatı biçimlerini, tabelaları, bordürleri, yol desenlerini ve cadde ayrımlarını kayıtlı referansa göre yerleştir. Görseli eksik yapıları yaklaşık olarak işaretle. Kullanıcının fotoğrafındaki ASX ile mevcut RVR modelinin farklı olduğunu kaydet ve kullanılan aracı doğru tanımla.
+
+Bir kesiti uçtan uca oynanabilir yap. Aracı sür, durdur, araçtan in, kamerayla çevresinde dolaş, yakındaki ön kapıyı ve kaputu açıp kapat ve yeniden sürüşe dön. Hareketli araçtan inmeyi engelle. Yaya ve araç çarpışmalarını, etkileşim mesafesini ve engel varsa çıkış tarafını sınayarak doğrula. Park görevini ve Koop bağlantısını koru. Yol kenarında yürüyen insanlara, cadde yönüne bağlı hareket ve okunabilir yürüyüş animasyonu ver.
+
+Sesi ilk oynanabilir döngüye dahil et. Gaz ve hıza tepki veren motor sesi, yüzey ve hıza bağlı lastik sesi, rüzgâr ve aralıklı kuş sesleri ayrı katmanlar olsun. Kokpit ile dışarıdaki ses dengesi farklı olsun. Ses düğmesi, tarayıcıda kullanıcı etkileşimiyle çalışsın. Deneme sesleri sentezlenmişse bunu belirt. Materyal, aydınlatma ve efektleri seçilen çekimlere göre ayarla.
+
+Her teslimde yerel sunucudan gerçek tarayıcı testi çalıştır. Sürüş, park, kameralar, araçtan inme, yürüme, ön kapılar, kaput, geri binme ve ses kontrollerini ayrı doğrula. Oyun içinden ekran görüntüsü al, referansla karşılaştır ve hangi cephelerin hâlâ yaklaşık olduğunu bildir. Gözlenen test sonuçları olmadan görsel benzerlik veya performans puanı verme. Genel ilerlemeyi, kalan kapsamla birlikte raporla.

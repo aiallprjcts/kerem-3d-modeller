@@ -1,0 +1,86 @@
+{
+  "project": "Kepsut 3D Modeller",
+  "task_id": "T-2026-11-29-001",
+  "task_title": "Araç binaya giriyor ve duvarda takılıyor",
+  "user_request": "Araçlar binaların içine girmesin; duvara sürtünerek kayabilsin.",
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "text": "Araç bina duvarından geçemeyecek.",
+      "acceptance": "300 açı/konum simülasyonunda 0 ihlal; npm test PASS."
+    },
+    {
+      "id": "REQ-002",
+      "text": "Araç duvara çarptığında takılmadan yüzey boyunca kayabilecek.",
+      "acceptance": "Duvar normali boyunca hareket testi PASS; ekran görüntüsünde araç duvar dışında."
+    }
+  ],
+  "failure_count": 2,
+  "same_fingerprint_count": 2,
+  "error_fingerprint": "FP-3f9a1c2e",
+  "attempts": [
+    {
+      "n": 1,
+      "model": "deepseek-v4.1-flash-1017",
+      "action": "9 noktalı çarpışma testi genişletildi.",
+      "command": "npm test",
+      "result": "FAIL",
+      "error_excerpt": "AssertionError: Araç bina sınırını aştı (x=..., z=...)"
+    },
+    {
+      "n": 2,
+      "model": "kimi-k3.1-pro",
+      "action": "Çarpışma anında speed = 0 yapıldı.",
+      "command": "npm test",
+      "result": "FAIL",
+      "error_excerpt": "Kullanıcı: yine giriyor; araç köşede takılıyor."
+    }
+  ],
+  "evidence": [
+    "npm test çıktısı: 11/12 PASS, 1 FAIL (bina çarpışması).",
+    "shots/collision-before.png: araç bina duvarının içinde.",
+    "Hata parmak izi iki denemede de FP-3f9a1c2e."
+  ],
+  "files_in_scope": [
+    "collision.mjs",
+    "drive.mjs"
+  ],
+  "protected": [
+    "check-drive.mjs",
+    "check-vehicles.mjs",
+    "check-rig.mjs",
+    "#mission",
+    "#destination",
+    "#interaction",
+    "#camera",
+    "#delivery",
+    "#vehicle",
+    "#minimap.hidden"
+  ],
+  "sub_models": [
+    {
+      "id": "kimi-k3.1-pro",
+      "role": "Çok dosyalı uygulama; birincil yazıcı."
+    },
+    {
+      "id": "glm-5.3",
+      "role": "OBB/segment matematiğini bağımsız denetle; kod yazma."
+    },
+    {
+      "id": "deepseek-v4.1-flash-1017",
+      "role": "Testleri çalıştır, çıktı ve ekran görüntüsü topla; kod yazma."
+    },
+    {
+      "id": "claude-opus-5.5",
+      "role": "Yedek yazıcı; Kimi 1 turda kanıt üretemezse."
+    }
+  ],
+  "constraints": [
+    "Fable 5.2 kod yazmayacak; yalnızca FABLE ORCHESTRATION ORDER üretecek.",
+    "Aynı anda yalnızca bir alt model kod yazacak.",
+    "Test dosyaları ve korunan seçiciler değiştirilmeyecek.",
+    "Çarpışmayı kapatmak, aracı teleport etmek veya testi zayıflatmak yasak.",
+    "Değişiklik öncesi geri dönüş kopyası alınacak.",
+    "Kanıt yoksa TAMAM denmeyecek; 3 turda çözülmezse BLOCKED."
+  ]
+}

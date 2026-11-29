@@ -1,0 +1,177 @@
+﻿# crafter_custom.glb
+/Showroom display scale/1_Omuvatel_far_Exterior_color_ZSR	Mesh.521	Car Paint	-0.000,0.601,2.640	1.229,0.051,0.087
+/Showroom display scale/2_Exterior_color	Mesh.464	Car Paint	0.002,1.345,0.048	1.509,1.136,5.335
+/Showroom display scale/4_kreslo_seats_3SE_3SF_3SK_3SP	Mesh.533	plasticBlack_matteShape.004+leatherette.001+chromeShape.003+DarkPlastic.002+Accolors.002+Memphis_Titanschwarz.001	-0.345,0.940,1.182	0.436,0.868,0.552
+/Showroom display scale/4_Salon_seats_18_mest	Mesh.031	plasticBlack_matteShape.003+leatherette+seat_belt.001+chromeShape.002+DarkPlastic.001+Accolors.001+metaltBlackShape.002+Memphis_Titanschwarz	-0.001,1.066,-0.892	1.245,0.989,3.188
+/Showroom display scale/backLeftDoorAction/e_backLeftDoor_2_Exterior_color	Mesh.495	Car Paint	0.328,1.311,-2.606	0.652,0.950,0.121
+/Showroom display scale/backLeftDoorAction/e_backLeftDoor_chromeShape	Mesh.491	chromeShape	0.296,1.126,-2.585	0.566,0.746,0.111
+/Showroom display scale/backLeftDoorAction/e_backLeftDoor_Exterior_color	Mesh.501	Car Paint	0.342,0.569,-2.615	0.680,0.538,0.105
+/Showroom display scale/backLeftDoorAction/e_backLeftDoor_glassClear	Mesh.500	glassClear	0.289,1.236,-2.608	0.405,0.385,0.041
+/Showroom display scale/backLeftDoorAction/e_backLeftDoor_glassTint	Mesh.499	glassTint	0.289,1.236,-2.613	0.405,0.385,0.041
+/Showroom display scale/backLeftDoorAction/e_backLeftDoor_lock_hinges_metalGreyGlossShape	Mesh.492	metalGreyGlossShape	-0.003,0.729,-2.619	0.022,0.030,0.022
+/Showroom display scale/backLeftDoorAction/e_backLeftDoor_plasticBlack_matteShape	Mesh.493	plasticBlack_matteShape	0.304,0.965,-2.601	0.605,1.330,0.150
+/Showroom display scale/backLeftDoorAction/e_backLeftDoor_windowsShape	Mesh.498	windowShape	0.290,1.240,-2.610	0.576,0.479,0.070
+/Showroom display scale/backLeftDoorAction/e_signShape_back	Mesh.003	plasticBlack_matteShape+signShape	0.281,0.442,-2.633	0.382,0.095,0.054
+/Showroom display scale/backLeftDoorAction/i_backLeftDoor_curtains	Mesh.490	curtains	0.090,1.233,-2.531	0.149,0.530,0.041
+/Showroom display scale/backLeftDoorAction/i_backLeftDoor_panel_backDoorShape	Mesh.494	doorShapeGrey+doorShapeDarkGrey+doorShapeWhite	0.298,1.075,-2.578	0.582,1.326,0.103
+/Showroom display scale/backRightDoorAction/e_backRightDoor_2_Exterior_color	Mesh.507	Car Paint	-0.328,1.310,-2.606	0.652,0.951,0.121
+/Showroom display scale/backRightDoorAction/e_backRightDoor_chromeShape	Mesh.502	chromeShape	-0.253,1.164,-2.600	0.605,0.670,0.141
+/Showroom display scale/backRightDoorAction/e_backRightDoor_Exterior_color	Mesh.514	Car Paint	-0.342,0.569,-2.614	0.680,0.539,0.105
+/Showroom display scale/backRightDoorAction/e_backRightDoor_glassClear	Mesh.513	glassClear	-0.290,1.236,-2.602	0.405,0.385,0.041
+/Showroom display scale/backRightDoorAction/e_backRightDoor_glassTint	Mesh.512	glassTint	-0.290,1.236,-2.612	0.405,0.385,0.041
+/Showroom display scale/backRightDoorAction/e_backRightDoor_lock_metaltBlackShape	Mesh.504	metaltBlackShape	-0.021,0.735,-2.593	0.029,0.066,0.078
+/Showroom display scale/backRightDoorAction/e_backRightDoor_plasticBlack_matteShape	Mesh.505	plasticBlack_matteShape	-0.280,0.965,-2.601	0.664,1.330,0.148
+/Showroom display scale/backRightDoorAction/e_backRightDoor_windowsShape	Mesh.511	windowShape	-0.290,1.240,-2.610	0.576,0.479,0.070
+/Showroom display scale/backRightDoorAction/i_backRightDoor_curtains	Mesh.503	curtains	-0.090,1.233,-2.531	0.149,0.530,0.041
+/Showroom display scale/backRightDoorAction/i_backRightDoor_handle_plasticBlack_matteShape	Mesh.509	plasticBlack_matteShape	-0.290,0.871,-2.558	0.122,0.065,0.024
+/Showroom display scale/backRightDoorAction/i_backRightDoor_panel_backDoorShape	Mesh.506	doorShapeGrey+doorShapeDarkGrey+doorShapeWhite	-0.298,1.075,-2.578	0.582,1.326,0.103
+/Showroom display scale/backRightDoorAction/Sealant	Cylinder	plasticBlack_matteShape	0.000,1.044,-2.629	0.016,1.489,0.073
+/Showroom display scale/bumper_2JB	Mesh.525	Car Paint	-0.000,0.581,2.519	1.511,0.230,0.567
+/Showroom display scale/e_back	Mesh.007	blackRubberShape	-0.692,1.269,-0.236	0.063,0.524,0.010
+/Showroom display scale/e_CamShape_KA1	Mesh.479	plasticBlack_matteShape+e_CamlightsShape	-0.000,1.820,-2.579	0.037,0.040,0.125
+/Showroom display scale/e_cooler_coolerShape	Mesh.437	coolerShape	-0.000,1.924,-1.188	0.825,0.148,1.046
+/Showroom display scale/e_cooler_plasticGrey_matteShape	Mesh.438	plasticGrey_matteShape	-0.000,1.979,-0.935	0.466,0.048,0.219
+/Showroom display scale/e_foglights_glow_8WH_ZTL	Mesh.030	glow_white	-0.000,0.293,2.596	1.420,0.036,0.138
+/Showroom display scale/e_frontLights1_1L1	Mesh.540	plasticBlack_matteShape.002+glassShape.001+chromeShape.001	-0.000,0.716,2.446	1.440,0.215,0.491
+/Showroom display scale/e_frontLights2_1L2	Mesh.026	plasticBlack_matteShape.002+chromeShape.001+diodShape+glassMate+plasticBlack	-0.000,0.716,2.469	1.440,0.215,0.445
+/Showroom display scale/e_hatch_glassShape	Mesh.523	glassShape	-0.001,1.886,0.493	0.633,0.000,0.436
+/Showroom display scale/e_lock_hinges_metalGreyGlossShape	Mesh.424	metalGreyGlossShape	-0.004,0.801,0.407	1.443,0.032,1.270
+/Showroom display scale/e_logo_chromeShape	Mesh.440	chromeShape	-0.000,0.666,2.787	0.130,0.128,0.049
+/Showroom display scale/e_parktronic_plasticBlack_matteShape	Mesh.426	plasticBlack_matteShape	-0.000,0.251,-2.692	0.893,0.018,0.014
+/Showroom display scale/e_plasticBlack_matteShape	Mesh.429	plasticBlack_matteShape	-0.032,1.066,0.056	1.593,1.885,5.511
+/Showroom display scale/e_Rearlight	Mesh.431	Rearlams_redShape+e_Rearlams_whiteShape+Rearlams_whiteShape+plasticBlack_matteShape+e_Rearlams_redShape	-0.000,1.086,-2.550	1.407,1.469,0.140
+/Showroom display scale/e_side_orangeGlassShape	Mesh.430	e_headlight_orangeGlassShape	-0.000,0.434,-1.489	1.522,0.053,1.809
+/Showroom display scale/e_signShape	Mesh.005	plasticBlack_matteShape+signShape	-0.000,0.381,2.807	0.382,0.097,0.005
+/Showroom display scale/e_the_hatch	Mesh.522	the_hatch	-0.001,1.886,0.493	0.633,0.000,0.436
+/Showroom display scale/frontLeftDoorAction/e_driveDoor_2_Exterior_color	Mesh.419	Car Paint	0.692,1.209,1.406	0.126,0.732,0.896
+/Showroom display scale/frontLeftDoorAction/e_driveDoor_chromeShape	Mesh.409	chromeShape	0.818,0.749,1.404	0.183,0.691,0.709
+/Showroom display scale/frontLeftDoorAction/e_driveDoor_Exterior_color	Mesh.407	Car Paint	0.724,0.572,1.406	0.076,0.717,0.895
+/Showroom display scale/frontLeftDoorAction/e_driveDoor_glassClear	Mesh.408	glassClear	0.782,1.260,1.414	0.258,0.536,0.725
+/Showroom display scale/frontLeftDoorAction/e_driveDoor_glassTint	Mesh.423	glassTint	0.687,1.260,1.389	0.058,0.536,0.675
+/Showroom display scale/frontLeftDoorAction/e_driveDoor_Mirror_mirrorShape	Mesh.406	mirrorShape	0.830,1.107,1.694	0.158,0.226,0.085
+/Showroom display scale/frontLeftDoorAction/e_driveDoor_orangeGlassShape	Mesh.412	e_headlight_orangeGlassShape	0.750,0.423,1.267	0.005,0.038,0.060
+/Showroom display scale/frontLeftDoorAction/e_driveDoor_plasticBlack_matteShape	Mesh.410	plasticBlack_matteShape	0.782,0.915,1.443	0.261,1.243,0.818
+/Showroom display scale/frontLeftDoorAction/i_driveDoor_blackplasticShape	Mesh.420	blackplasticShape	0.678,0.657,1.383	0.100,0.708,0.675
+/Showroom display scale/frontLeftDoorAction/i_driveDoor_BlackShape	Mesh.416	BlackShape	0.721,0.685,1.552	0.007,0.134,0.182
+/Showroom display scale/frontLeftDoorAction/i_driveDoor_chromeShape	Mesh.413	chromeShape	0.670,0.991,1.532	0.023,0.007,0.026
+/Showroom display scale/frontLeftDoorAction/i_driveDoor_doorPanelBlackPlastic	Mesh.308	doorPanelBlackPlastic	0.662,0.953,1.520	0.066,0.090,0.084
+/Showroom display scale/frontLeftDoorAction/i_driveDoor_doorPanelPlastic	Mesh.414	doorPanelPlastic	0.643,0.952,1.441	0.020,0.097,0.260
+/Showroom display scale/frontLeftDoorAction/i_driveDoor_glassPlastic	Mesh.418	glassPlastic	0.640,0.940,1.401	0.011,0.058,0.123
+/Showroom display scale/frontLeftDoorAction/i_driveDoor_lock_metaltBlackShape	Mesh.411	metaltBlackShape	0.706,0.807,1.032	0.029,0.066,0.029
+/Showroom display scale/frontLeftDoorAction/i_driveDoor_WhiteButtons	Mesh.415	WhiteButtons	0.658,0.961,1.529	0.041,0.067,0.039
+/Showroom display scale/frontLight_glass	Mesh.314	glassShape.001	-0.000,0.549,2.509	1.445,0.549,0.372
+/Showroom display scale/frontLight_glass1_1L1	Mesh.315	glow_white	-0.000,0.714,2.507	1.391,0.105,0.177
+/Showroom display scale/frontRightDoorAction/e_passengerDoor_2_Exterior_color	Mesh.021	Car Paint	-0.692,1.209,1.406	0.127,0.732,0.896
+/Showroom display scale/frontRightDoorAction/e_passengerDoor_chromeShape	Mesh.014	chromeShape	-0.818,0.749,1.404	0.183,0.691,0.709
+/Showroom display scale/frontRightDoorAction/e_passengerDoor_Exterior_color	Mesh.008	Car Paint	-0.723,0.540,1.405	0.075,0.651,0.896
+/Showroom display scale/frontRightDoorAction/e_passengerDoor_glassClear	Mesh.011	glassClear	-0.782,1.260,1.414	0.258,0.536,0.725
+/Showroom display scale/frontRightDoorAction/e_passengerDoor_glassTint	Mesh.024	glassTint	-0.687,1.260,1.389	0.058,0.536,0.675
+/Showroom display scale/frontRightDoorAction/e_passengerDoor_mirror_mirrorShape	Mesh.009	mirrorShape	-0.830,1.107,1.686	0.158,0.226,0.085
+/Showroom display scale/frontRightDoorAction/e_passengerDoor_orangeGlassShape	Mesh.013	e_headlight_orangeGlassShape	-0.750,0.423,1.145	0.005,0.038,0.060
+/Showroom display scale/frontRightDoorAction/e_passengerDoor_plasticBlack_matteShape	Mesh.012	plasticBlack_matteShape	-0.782,0.915,1.406	0.261,1.243,0.896
+/Showroom display scale/frontRightDoorAction/i_passengerDoor_blackplasticShape	Mesh.020	blackplasticShape	-0.678,0.657,1.383	0.100,0.708,0.675
+/Showroom display scale/frontRightDoorAction/i_passengerDoor_BlackShape	Mesh.019	BlackShape	-0.721,0.685,1.552	0.007,0.134,0.182
+/Showroom display scale/frontRightDoorAction/i_passengerDoor_chromeShape	Mesh.015	chromeShape	-0.669,0.994,1.513	0.011,0.002,0.001
+/Showroom display scale/frontRightDoorAction/i_passengerDoor_doorPanelBlackPlastic	Mesh.025	doorPanelBlackPlastic	-0.662,0.953,1.520	0.049,0.088,0.084
+/Showroom display scale/frontRightDoorAction/i_passengerDoor_doorPanelPlastic	Mesh.018	doorPanelPlastic	-0.643,0.952,1.441	0.020,0.097,0.260
+/Showroom display scale/frontRightDoorAction/i_passengerDoor_glassPlastic	Mesh.016	glassPlastic	-0.640,0.940,1.401	0.011,0.058,0.122
+/Showroom display scale/frontRightDoorAction/i_passengerDoor_lock_melatBlackShape	Mesh.010	metaltBlackShape	-0.706,0.807,1.032	0.029,0.066,0.029
+/Showroom display scale/frontRightDoorAction/i_passengerDoor_WhiteButtons	Mesh.017	WhiteButtons	-0.669,0.994,1.507	0.004,0.001,0.002
+/Showroom display scale/i_18_seats_floorShape	Mesh.032	floor.001+chromeShape.002+floorstep	0.002,0.584,-0.794	1.316,0.525,3.383
+/Showroom display scale/i_airbag	Mesh.485	i_airbag	0.332,1.063,1.563	0.147,0.093,0.101
+/Showroom display scale/i_alarm button	Mesh.481	Accolors	0.134,1.005,1.673	0.008,0.006,0.004
+/Showroom display scale/i_backDoor_amplifier	Cube	metalGreyGlossShape	-0.000,1.056,-2.511	1.153,1.360,0.058
+/Showroom display scale/i_BlackPlastic	Mesh.463	BlackPlastic	0.195,1.151,1.642	0.594,0.729,0.354
+/Showroom display scale/i_blackRubberShape	Mesh.425	blackRubberShape	0.000,0.905,-0.390	1.495,1.644,4.314
+/Showroom display scale/i_bpillar_amplifier	Mesh.001	lightplasticShape	0.004,0.927,0.881	1.378,1.203,0.057
+/Showroom display scale/i_BrightPlastic	Mesh.028	BrightPlastic	-0.001,1.033,1.526	1.353,1.156,0.813
+/Showroom display scale/i_Ceilingcloth	Mesh.473	Ceilingcloth	-0.000,1.631,1.257	1.307,0.398,0.732
+/Showroom display scale/i_Chrome	Mesh.447	chromeShape	0.114,1.016,1.659	0.702,0.244,0.258
+/Showroom display scale/i_Chrome_base	Mesh.027	chromeShape	-0.077,0.805,1.704	0.028,0.023,0.027
+/Showroom display scale/i_chromeShape	Mesh.434	chromeShape	-0.036,0.838,-0.752	1.579,1.424,3.281
+/Showroom display scale/i_Condik1_Buttons_ZK1_PK1	Mesh.535	WhiteButtons	0.026,0.986,1.651	0.136,0.023,0.012
+/Showroom display scale/i_Condik1_ZK1_PK1	Mesh.454	DarkPlastic	0.026,0.983,1.656	0.141,0.030,0.021
+/Showroom display scale/i_DarkLeather	Mesh.004	DarkLeather	-0.000,1.082,1.817	1.380,0.254,0.680
+/Showroom display scale/i_Dop_Regul	Mesh.462	BlackPlastic+WhiteButtons	0.511,0.891,1.682	0.022,0.035,0.023
+/Showroom display scale/i_emergency_hammer	Mesh.436	redPlastic+steelShape	-0.000,1.468,-1.270	1.226,0.131,0.074
+/Showroom display scale/i_floor_leather_NRM	Mesh.467	BrightLeather	0.559,0.541,1.806	0.150,0.146,0.203
+/Showroom display scale/i_Floor_Rubber	Mesh.530	BrightPlastic	-0.001,0.475,1.393	1.353,0.037,0.991
+/Showroom display scale/i_HeatExchanger_6AC	5_Teploobmennnik_6AD.001	lightplasticShape	-0.000,1.072,0.865	1.363,1.516,0.090
+/Showroom display scale/i_HeatExchanger_6AD	5_Teploobmennnik_6AD.006	lightplasticShape+PlasticBaseDark	-0.002,1.081,0.875	1.375,1.516,0.070
+/Showroom display scale/i_interior_curtains	Mesh.435	curtains	-0.000,1.259,-0.598	1.290,0.581,2.857
+/Showroom display scale/i_Kpp1_1K1	Mesh.455	BrightPlastic+BlackPlastic+DarkLeather+MetalPedal+WhiteButtons	0.230,0.784,1.724	0.381,0.532,0.378
+/Showroom display scale/i_lightplasticShape	Mesh.472	lightplasticShape	-0.000,1.224,1.802	1.387,0.496,0.530
+/Showroom display scale/i_lights	Mesh.518	plasticBlack_matteShape+interiorLights	-0.000,1.799,-1.007	0.041,0.048,2.265
+/Showroom display scale/i_lights_18_seats	Mesh.033	plasticBlack_matteShape.003+interiorLights.001	-0.155,0.506,-0.639	0.275,0.065,2.194
+/Showroom display scale/i_Multimedia1_DarkPlastic_Z12	Mesh.450	DarkPlastic	0.027,1.083,1.722	0.310,0.107,0.095
+/Showroom display scale/i_Multimedia2_Z34	Mesh.461	DarkPlastic+BlackPlastic+Chrome+WhiteButtons	0.027,1.084,1.706	0.310,0.105,0.064
+/Showroom display scale/i_Multimedia3_Chrome	Mesh.453	chromeShape	0.026,0.982,1.660	0.248,0.001,0.001
+/Showroom display scale/i_Multimedia3_WhiteButtons	Mesh.448	WhiteButtons	0.026,0.990,1.664	0.244,0.036,0.019
+/Showroom display scale/i_rearview_mirror	Mesh.480	rearview_mirror	-0.000,1.415,1.692	0.200,0.048,0.009
+/Showroom display scale/i_Regul_sveta_BlackPlastic	Mesh.444	BlackPlastic	0.588,0.890,1.667	0.062,0.061,0.028
+/Showroom display scale/i_Regul_sveta_Chrome	Mesh.441	chromeShape	0.588,0.886,1.657	0.036,0.015,0.005
+/Showroom display scale/i_Regul_sveta_WhiteButtons	Mesh.446	WhiteButtons	0.586,0.899,1.663	0.052,0.031,0.017
+/Showroom display scale/i_ShifterButtons	Mesh.536	ShifterButtons	0.330,1.049,1.643	0.302,0.011,0.009
+/Showroom display scale/i_Speedometer_DarkPlastic	Mesh.529	DarkPlastic	0.001,0.908,1.850	1.377,0.487,0.523
+/Showroom display scale/i_Speedometer_Display1	Mesh.452	DarkPlastic	0.354,1.054,1.782	0.216,0.071,0.027
+/Showroom display scale/i_Speedometer_glassShape	Mesh.531	glassShape	0.344,1.061,1.773	0.258,0.097,0.036
+/Showroom display scale/i_Speedometer_Numbers	Mesh.526	WhiteButtons+Speedometer_Color_Red+DarkPlastic+chromeShape+Speedometer_Color_Orange+Speedometer_Color_Yellow	0.354,1.059,1.783	0.211,0.057,0.023
+/Showroom display scale/i_Speedometer_Screen	Mesh.532	Speedometer_Screen	0.354,1.062,1.791	0.040,0.055,0.021
+/Showroom display scale/i_SteeringWheel1_BAZA_2ZA	Mesh.449	DarkPlastic+BlackChrome	0.332,1.027,1.557	0.248,0.140,0.155
+/Showroom display scale/i_SteeringWheel_DarkLeather	Mesh.474	DarkLeather	0.332,1.188,1.625	0.180,0.043,0.035
+/Showroom display scale/i_Torpedo_BrightLeather	Mesh.443	BrightLeather	0.001,1.072,1.721	1.395,0.944,0.752
+/Showroom display scale/i_trunk_18_seats	Mesh.034	metalplateShape+metalShape	0.000,0.572,-2.275	1.186,0.544,0.414
+/Showroom display scale/i_Voxd_Zabor1_BlackPlastic_BAZA	Mesh.458	BlackPlastic	0.000,1.086,1.718	1.150,0.101,0.075
+/Showroom display scale/i_WhiteButtons	Mesh.456	WhiteButtons	-0.019,1.168,1.514	0.125,0.698,0.363
+/Showroom display scale/interiorBase	Mesh.519	metaltBlackShape+chromeShape+plasticBlack_matteShape+lightplasticShape+interiorLights+e_Rearlams_redShape+seat_belt+metaltGreyShape+floor+blackplasticShape+Accolors+WhiteButtons+doorShapeGrey+Dynamic	0.000,1.102,-0.254	1.398,1.590,4.360
+/Showroom display scale/interiorBase_seat12	Mesh.222	chromeShape+floor+metaltBlackShape+metaltGreyShape	-0.001,1.083,-0.790	1.330,1.482,3.385
+/Showroom display scale/interiorBase_seat18	Mesh.006	metaltBlackShape+chromeShape+metaltGreyShape	-0.500,1.139,0.127	0.295,1.369,0.504
+/Showroom display scale/interiorShape	Mesh.520	doorShapeGrey+Ceilingcloth+doorShapeDarkGrey+lightplasticShape	-0.000,1.029,-0.823	1.385,1.620,3.443
+/Showroom display scale/metaltBlackShape	Mesh.466	metaltBlackShape	-0.019,0.973,-0.230	1.371,1.571,4.688
+/Showroom display scale/Node_81/1_Exterior_color	Mesh.373	Car Paint	0.000,0.530,-0.035	1.534,0.714,4.910
+/Showroom display scale/Node_81/2_Exterior_baza	Mesh.369	Exterior_baza	0.000,0.417,0.102	1.492,0.393,5.078
+/Showroom display scale/Node_81/e_glassClear	Mesh.372	glassClear	-0.003,1.273,0.167	1.399,0.558,4.165
+/Showroom display scale/Node_81/e_glassTint	Mesh.371	glassTint	0.000,1.273,0.169	1.416,0.559,4.169
+/Showroom display scale/Node_81/e_windowsShape	Mesh.370	windowShape	0.002,1.270,-0.564	1.429,0.540,2.896
+/Showroom display scale/Node_81/Opcui/Safety_Trendline/e_foglights1_plasticBlack_matteShape_BAZA	Mesh.363	plasticBlack_matteShape	-0.000,0.292,2.603	1.411,0.037,0.136
+/Showroom display scale/Node_81/Opcui/Safety_Trendline/e_parkinglights_9H1	Mesh.366	parkinglights	-0.000,1.864,-2.441	1.022,0.103,0.038
+/Showroom display scale/Node_81/Opcui/Towbar/e_Farkop1_metaltBlackShape_1D1	Mesh.367	metaltBlackShape+e_Farkop_bolts	-0.000,0.215,-2.735	0.572,0.120,0.153
+/Showroom display scale/Node_81/Opcui/Towbar/e_Farkop2_metaltBlackShape_1D2	Mesh.368	metaltBlackShape+e_Farkop_bolts	-0.000,0.221,-2.735	0.572,0.132,0.153
+/Showroom display scale/radiatorGrille_6KA	Mesh.524	plasticBlack_matteShape	-0.000,0.700,2.711	0.953,0.176,0.170
+/Showroom display scale/rearLight_glass	Mesh.489	e_Rearlams_redGlassShape+whiteGlassShape	-0.000,1.081,-2.567	1.428,1.479,0.165
+/Showroom display scale/rearlight_glow_red	Mesh.482	glow_red	-0.000,0.756,-2.591	1.376,0.193,0.009
+/Showroom display scale/seatFL/4_kreslo_seats_3TE_3TF_3TK_3TP/Mesh515	Mesh_4	plasticBlack_matteShape.005	0.327,0.628,1.231	0.411,0.278,0.470
+/Showroom display scale/seatFL/4_kreslo_seats_3TE_3TF_3TK_3TP/Mesh515_1	Mesh_5	leatherette.002	0.329,1.051,1.004	0.329,0.646,0.195
+/Showroom display scale/seatFL/4_kreslo_seats_3TE_3TF_3TK_3TP/Mesh515_2	Mesh_6	chromeShape.004	0.249,0.980,1.123	0.238,0.489,0.377
+/Showroom display scale/seatFL/4_kreslo_seats_3TE_3TF_3TK_3TP/Mesh515_3	Mesh_7	DarkPlastic.003	0.157,0.739,1.143	0.022,0.111,0.064
+/Showroom display scale/seatFL/4_kreslo_seats_3TE_3TF_3TK_3TP/Mesh515_4	Mesh_8	Accolors.003	0.156,0.785,1.157	0.018,0.018,0.033
+/Showroom display scale/seatFL/4_kreslo_seats_3TE_3TF_3TK_3TP/Mesh515_5	Mesh_9	Memphis_Titanschwarz.002	0.329,0.922,1.040	0.246,0.369,0.082
+/Showroom display scale/seatFL/4_kreslo_seats_3TE_3TF_3TK_3TP/Mesh515_6	Mesh_10	WhiteButtons.001	0.466,0.713,1.442	0.006,0.004,0.004
+/Showroom display scale/seatFL/4_podlokotiki_seats_1_3TE_ZTL	Mesh_11	plasticBlack_matteShape.005	0.152,0.860,1.160	0.029,0.065,0.276
+/Showroom display scale/seatFL/4_podlokotiki_seats_2_3TF_3TK_3TP	Mesh_12	plasticBlack_matteShape.005	0.328,0.860,1.160	0.382,0.065,0.276
+/Showroom display scale/seatFL/4_Sidenie_seats_1_3TE_3TF/Mesh517	Mesh_0	leatherette.002	0.329,0.719,1.242	0.365,0.110,0.423
+/Showroom display scale/seatFL/4_Sidenie_seats_1_3TE_3TF/Mesh517_1	Mesh_1	Memphis_Titanschwarz.002	0.329,0.719,1.194	0.249,0.098,0.330
+/Showroom display scale/seatFL/4_Sidenie_seats_2_3TK_3TP/Mesh516	Mesh_2	leatherette.002	0.329,0.738,1.232	0.363,0.136,0.411
+/Showroom display scale/seatFL/4_Sidenie_seats_2_3TK_3TP/Mesh516_1	Mesh_3	Memphis_Titanschwarz.002	0.329,0.735,1.238	0.240,0.138,0.428
+/Showroom display scale/SideRightDoorAction/e_sideDoor_2_Exterior_color	Mesh.400	Car Paint	-0.683,1.220,0.359	0.146,0.710,1.194
+/Showroom display scale/SideRightDoorAction/e_sideDoor_chromeShape	Mesh.394	chromeShape	-0.680,1.207,0.333	0.165,0.687,0.938
+/Showroom display scale/SideRightDoorAction/e_sideDoor_Exterior_color	Mesh.393	Car Paint	-0.711,0.544,0.360	0.103,0.661,1.195
+/Showroom display scale/SideRightDoorAction/e_sideDoor_glassClear	Mesh.405	glassClear	-0.694,1.270,0.331	0.045,0.360,0.822
+/Showroom display scale/SideRightDoorAction/e_sideDoor_glassTint	Mesh.404	glassTint	-0.700,1.270,0.331	0.045,0.360,0.822
+/Showroom display scale/SideRightDoorAction/e_sideDoor_lock_blackRubberShape	Mesh.395	blackRubberShape	-0.677,0.896,0.915	0.078,0.995,0.039
+/Showroom display scale/SideRightDoorAction/e_sideDoor_plasticBlack_matteShape	Mesh.402	plasticBlack_matteShape	-0.697,0.912,0.360	0.145,1.242,1.193
+/Showroom display scale/SideRightDoorAction/e_sideDoor_windowsShape	Mesh.398	windowShape	-0.687,1.269,0.320	0.084,0.541,1.118
+/Showroom display scale/SideRightDoorAction/i_sideDoor_curtains	Mesh.399	curtains	-0.612,1.259,0.335	0.075,0.581,0.927
+/Showroom display scale/SideRightDoorAction/i_sideDoor_lock_melatBlackShape	Mesh.396	metaltBlackShape	-0.690,0.896,0.335	0.082,0.989,1.131
+/Showroom display scale/SideRightDoorAction/i_sideDoor_panel_sideDoorShape	Mesh.397	doorShapeGrey+doorShapeDarkGrey	-0.643,0.949,0.317	0.084,1.231,0.968
+/Showroom display scale/suspension_plasticBlackShape	Mesh.465	plasticBlack_matteShape	-0.000,0.418,2.052	1.333,0.554,0.120
+/Showroom display scale/wheel_1_back	Mesh.477	metaltBlackShape.001+plasticBlack_matteShape.001+rimShape+tyreShape	-0.000,0.259,-1.302	1.506,0.517,0.517
+/Showroom display scale/wheel_2_back	Mesh.478	metaltBlackShape.001+plasticBlack_matteShape.001+rimShape+tyreShape	0.000,0.259,-1.302	1.517,0.517,0.517
+/Showroom display scale/wheel_front_bracketBrake	Mesh.439	bracketBrake	-0.002,0.285,2.141	1.405,0.128,0.077
+/Showroom display scale/wheel_front_brakeDisk	Mesh.374	brakeDisk	-0.000,0.258,2.051	1.368,0.233,0.233
+/Showroom display scale/wheel_front_plasticBlack_matteShape	Mesh.428	plasticBlack_matteShape.001	-0.000,0.259,2.054	1.498,0.186,0.186
+/Showroom display scale/wheel_front_rimShape	Mesh.427	rimShape	-0.000,0.259,2.052	1.503,0.359,0.359
+/Showroom display scale/wheel_front_tyre_tyreShape	Mesh.476	tyreShape	0.000,0.259,2.052	1.517,0.517,0.517
+/Showroom display scale/wheelLogo1_back_plasticBlack_matteShape	Mesh.470	plasticBlack_matteShape.001	-0.000,0.259,-1.301	1.487,0.045,0.045
+/Showroom display scale/wheelLogo2_back_plasticBlack_matteShape	Mesh.471	plasticBlack_matteShape.001	-0.000,0.259,-1.301	1.234,0.045,0.045
+/Showroom display scale/wheelLogo_front_plasticBlack_matteShape	Mesh.469	plasticBlack_matteShape.001	-0.000,0.259,2.054	1.487,0.045,0.045
