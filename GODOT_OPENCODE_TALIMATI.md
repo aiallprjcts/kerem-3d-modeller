@@ -1,57 +1,59 @@
-# GÖREV: Kepsut 3D Simülasyonu — Godot 4.x Motor Entegrasyonu ve Kurulumu
+# GÖREV VE KURAL KILAVUZU: Kepsut 3D — Godot 4.7.2 Hareket & Fizik Ortak Çalışma Protokolü
 
-Sen bu projede **Godot Oyun Motoru (Godot 4.x) Baş Geliştiricisisin**.
-Çalışma alanın `kerem-3d-modeller` deposudur. Bu depo ana bilgisayarda (Blender ve Antigravity AI) Three.js web prototipi ve 3B model optimizasyonu için geliştirilmektedir. İki bilgisayar GitHub (`aiallprjcts/kerem-3d-modeller`) üzerinden ortak çalışacaktır.
+Bu depo (`aiallprjcts/kerem-3d-modeller`), **ana bilgisayar** ile **dışarıdan GitHub üzerinden bağlanan bilgisayarın** (baba ve oğul birlikte) **Godot 4.7.2-stable (Jolt Physics)** kullanarak ortak geliştirdiği 3B simülasyon projesidir.
+
+> **MUTLAK KURAL (SIFIR ÜRETİM YASASI):**
+> Godot içinde **kesinlikle** yeni 3B model, prosedürel geometri (`CSGBox3D`, `BoxMesh`, `CylinderMesh`, `SurfaceTool`, `ArrayMesh` ile araç/bina/kasa/parça çizimi), doku veya görsel tasarım **üretilmez**.
+> Her iki bilgisayarda da Godot **yalnızca** Blender ile oluşturulmuş hazır 3B modellerin (`.glb`, `.blend`) **hareket kabiliyetleri, Jolt fizik motoru, süspansiyon, aktarma organları, aerodinamik, eklem/menteşe mekaniği, ters kinematik (IK), animasyon geçişleri ve çarpışmaları** için kullanılır.
+
+Detaylı teknik referanslar (Godot kelimesi geçtiği anda okunması zorunludur):
+1. [AGENTS.md](AGENTS.md) — Evrensel ajan kuralları
+2. [.agents/skills/godot-hareket-fizik/SKILL.md](.agents/skills/godot-hareket-fizik/SKILL.md) — Çalışma disiplini ve ana sistem promptu
+3. [.agents/skills/godot-hareket-fizik/references/godot-3d-hareket-katalogu.md](.agents/skills/godot-hareket-fizik/references/godot-3d-hareket-katalogu.md) — Godot'nun En İyi / Ortalama / Sınırlı yaptığı tüm hareket yetenekleri
+4. [.agents/skills/godot-hareket-fizik/references/kepsut-glb-rig-haritasi.md](.agents/skills/godot-hareket-fizik/references/kepsut-glb-rig-haritasi.md) — Depodaki 10 `.glb` modelinin gerçek düğüm, animasyon ve ölçek haritası
 
 ---
 
-## 1. İLK KONTROL (Zorunlu Git LFS Doğrulaması)
-Öncelikle 3B modellerin tam indiğinden emin ol:
-1. `yeni araçlar/` klasöründeki `.glb` dosyalarını kontrol et (örneğin `skoda_yeti_2010.glb`, `vaz-2101_1970-1980.glb` veya `source/TUSAS_MMU_KAAN_V5_Nete.glb`).
-2. Eğer bu dosyalar ~130 byte (LFS pointer) görünüyorsa terminalde şu komutları çalıştırarak asıl modelleri indir:
+## 1. İLK KURULUM VE ZORUNLU GİT LFS KONTROLÜ
+
+1. **Godot Sürümü:** Her iki bilgisayarda da **Godot v4.7.2-stable (win64 Standard — Jolt Physics varsayılan)** kullanılır. İndirilen `.zip` dosyasını geçici klasörden çalıştırma; `C:\Godot\Godot_v4.7.2-stable_win64.exe` gibi kalıcı bir klasöre çıkar.
+2. **Git LFS Doğrulaması:** `source/` ve `yeni araçlar/` altındaki `.glb` dosyalarının ~130 byte (pointer) olmadığından, gerçek boyutlarında (`12 MB – 67 MB`) indiğinden emin ol:
    ```bash
    git lfs install
    git lfs pull
    ```
-3. Dosyaların boyutu Megabyte (10 MB – 70 MB) seviyesine geldiğinde hazırsın.
 
 ---
 
-## 2. İŞBİRLİĞİ VE DALLANMA KURALI
-* Ana makinenin çalışan kodlarını (`drive.mjs`, `check-drive.mjs`, Three.js testleri) kesinlikle silme ve değiştirme.
-* Kendi çalışmalarını repo kökündeki **`godot/`** klasörü altında topla.
-* Geliştirme için hemen bir dal oluştur:
-  ```bash
-  git checkout -b godot-dev
-  ```
-* Yaptığın değişiklikleri bu dala commit edip GitHub'a pushla:
-  ```bash
-  git push -u origin godot-dev
-  ```
+## 2. İKİ BİLGİSAYARLI ÇAKIŞMASIZ GITHUB DÜZENİ
+
+1. **Three.js Koruması:** Kök dizindeki çalışan web prototipini (`drive.mjs`, `check-*.mjs`, `vehicle-specs.mjs`, `drivetrain-sim.mjs`, `flight-fdm.mjs`, `human-rig.mjs`) **asla silme veya değiştirme**. Bu dosyalar Godot'ya aktarılacak gerçek mühendislik ve fizik matematiğinin referansıdır.
+2. **Modüler Sahne İzolasyonu (`godot/`):** İki bilgisayarın aynı `.tscn` dosyasında çakışmaması için her varlık ayrı bir **Inherited Scene (Miras Alınmış Sahne)** olarak tutulur:
+   - `godot/vehicles/rvr.tscn`, `crafter.tscn`, `r34.tscn`, `kodiak.tscn`, `yeti.tscn`, `vaz.tscn`
+   - `godot/aircraft/kaan.tscn`
+   - `godot/characters/human.tscn`
+   - `godot/world/kasapzade.tscn`, `park_sokak.tscn`
+3. **Dal (Branch) Akışı:** İşe başlarken güncel `main` dalını çek (`git pull --rebase origin main`), kısa ömürlü görev dalında çalış (`godot-baba/<gorev>`, `godot-kerem/<gorev>` veya `godot-dev`) ve doğrulandıktan sonra birleştir. `godot/.godot/` önbellek klasörü `.gitignore` içindedir; asla repoya eklenmez.
 
 ---
 
-## 3. GODOT PROJESİ KURULUMU VE MİMARİ HEDEFLER
-Proje kökünde `godot/` klasörünü aç ve Godot 4.x projesini başlat (`project.godot`):
+## 3. HAZIR MODELLERDE ÖNCELİK SIRASI
 
-1. **Varlık Bağlantısı (Asset Pipeline):**
-   * `yeni araçlar/` ve `source/` içindeki `.glb` modellerini doğrudan Godot 4 sahnesine al.
-   * Araçlar: Mitsubishi RVR, Nissan Skyline R34, Skoda Yeti, VAZ-2101, VW Crafter dolmuş, Kodiak kamyon ve TUSAŞ MMU KAAN savaş uçağı.
-
-2. **Araç Fiziği (`VehicleBody3D` / Raycast Suspension):**
-   * Kök dizindeki `vehicle-specs.mjs` ve `drivetrain-sim.mjs` dosyalarındaki tork eğrilerini, ağırlık dağılımlarını, vites oranlarını ve süspansiyon parametrelerini Godot'ya uyarla.
-   * Direksiyon açısı, gaz/fren tepkileri ve tekerlek sürtünmelerini gerçekçi yap.
-
-3. **MMU KAAN Uçuş Fiziği:**
-   * Kök dizindeki `flight-fdm.mjs` dosyasında yer alan aerodinamik modeli (Lift/Drag, AoA, 6-DOF quaternion, art yakıcı/afterburner) Godot'nun `CharacterBody3D` veya `RigidBody3D` nesnesiyle canlandır.
-
-4. **Kamera Sistemi (`Camera3D`):**
-   * Aracı takip eden, hıza göre dinamik FOV genişlemesi yapan, yumuşak yaylanmalı (spring-arm lag) takip kamerası ve kabin içi kokpit kamerası kur.
-
-5. **Harita & Zemin:**
-   * `kasapzade.osm` ve `source/` altındaki uydu/yol verilerini zemin olarak tanımla.
+Gerçek ikili `.glb` taramasına göre hareket parçaları hazır olan modellerle başlanır:
+1. **Aşama 1 (Parçaları ve Animasyonları Tam Hazır Araçlar):**
+   - **Mitsubishi RVR (`source/Mitsubishi_RVR_2026_ES_FWD.glb`):** 7 yerleşik kapı/bagaj animasyonu, ayrı direksiyon (`Rull_Hands*`) ve tekerlek düğümleri + `vehicle-specs.mjs` FWD 5MT aktarma.
+   - **VW Crafter (`yeni araçlar/volkswagen-crafter/source/crafter_custom.glb`):** Sürgülü yan kapı (`Sliding side door`) dahil 7 yerleşik animasyon, ayrı direksiyon ve tekerlekler + TDI minibüs fiziği.
+   - **Chevrolet Kodiak C70 (`Chevrolet_Kodiak_C70_HQ.glb`):** Ayrı kabin (`hp_cab` / `truck_Cabin` → `Generic6DOFJoint3D` kabin süspansiyonu) ve 4 ayrı lastik/jant düğümü. *(Not: Kasa modeli `.glb` içinde yoktur; Godot'da kodla kutu çizilmez, gerekirse Blender'da eklenir.)*
+   - **Nissan Skyline GT-R R34 (`brians_r34_from_2_fast_2_furious.glb`):** Ayrı 3B tekerlek grupları + ATTESA AWD 6MT tork eğrisi + yüksek hız CCD çarpışması.
+2. **Aşama 2 (6-DOF Uçuş Fiziği):**
+   - **TUSAŞ MMU KAAN (`TUSAS_MMU_KAAN_V5_Nete.glb`):** `flight-fdm.mjs` içindeki 6-DOF quaternion aerodinamik, AoA, Mach ve art yakıcı modelinin `RigidBody3D` kuvvet döngüsüne aktarılması.
+3. **Aşama 3 (Blender Parça Ayırma Sonrası Modeller):**
+   - `vaz-2101` (kapı/kaput/bagaj ayrı; 4 tekerlek `Wheel.001_34` içinde birleşik) ve `bmw-e30` (tüm gövde/tekerlek 2 mesh halinde birleşik) için Godot'da sahte parça üretilmez; önce Blender'da tekerlek düğümleri ayrılır.
 
 ---
 
-## 4. İLK ADIM
-Şimdi Git LFS kontrolünü yap, `godot/` klasörünü oluşturup ilk temel Godot 4 sahnesini (bir test aracı ve zemin ile) kur ve durumu raporla.
+## 4. ÇALIŞMA KURALI: VARSAYMA, SOR VE ONAY AL
+
+Hiçbir yapay zekâ ajanı bu dosyayı okuyup kendi başına kod yazmaya başlamaz:
+1. Kullanıcının hangi araç veya hareket mekaniği üzerinde çalışmak istediğini netleştir; en ufak belirsizlik varsa **varsayma, sor**.
+2. Uygulamaya geçmeden önce `KALITE.md` formatında **Görev Etiketi** sun ve açık onay al.

@@ -19,3 +19,10 @@ Desktop.ini
 
 # Cloned sub-repos
 .agents/agent-skills-repo/
+
+# Godot 4+ local cache & builds (never share across machines)
+**/.godot/
+godot/.import/
+*.translation
+godot/builds/
+
