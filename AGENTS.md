@@ -44,3 +44,5 @@ Kullanıcı mesajında **`Godot`** kelimesi (veya sesli yazdırma kaynaklı `god
 Kullanıcı “oynanabilir prototipi aç” dediğinde kökteki mevcut Three.js oyununu başlat. Önce `README.md` dosyasındaki kurulum adımlarını izle. İlk klonda `git lfs pull` ve `npm ci` çalıştır. `source/Mitsubishi_RVR_2026_ES_FWD.glb` dosyasının Git LFS işaretçisi yerine gerçek model olduğunu doğrula.
 
 Depo kökünden `npm start` çalıştır. Sunucunun yazdırdığı yerel adresi tarayıcıda aç ve `#mission` alanında “Altın çizgili alana paralel park et.” metni ile etkin **Garaj** düğmesini görerek yüklenmeyi doğrula. Kullanıcıya açık oyun bağlantısını ve temel sürüş tuşlarını bildir. Sunucuyu oyun açık kaldığı sürece çalışır durumda tut. 4173 doluysa `KEPSUT_PORT` ile boş bir port seç ve yazdırılan adresi kullan. Bu açma işlemi mevcut oyunu çalıştırır, kaynak kodda değişiklik gerektirmez.
+
+Codex, OpenCode, Google Antigravity ve Claude ile ortak GitHub çalışma düzeni için `COLLABORATION.md` dosyasını oku. Oyun açma isteğinde tüm ajanlar aynı web prototipini başlatır.

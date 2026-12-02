@@ -1,6 +1,7 @@
 {
   "scripts": {
     "start": "node start-game.mjs",
+    "sync": "node sync-project.mjs",
     "test": "node check-drive.mjs"
   },
   "dependencies": {
