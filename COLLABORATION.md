@@ -14,6 +14,10 @@ Kök dizindeki Three.js oyunu oynanabilir prototiptir. İlk kurulumda `git lfs i
 
 Her bilgisayar ve ajan görevi ayrı bir Git çalışma klasöründe ve ayrı dalda geliştirir. Dal adı `codex/<gorev>`, `antigravity/<gorev>`, `opencode/<gorev>` veya `claude/<gorev>` biçiminde olsun. Mevcut çalışma klasöründe başka bir ajan veya insanın kaydedilmemiş dosyaları varsa yeni `git worktree` kullan. Aynı `.tscn` veya kaynak dosyayı iki dalda eşzamanlı düzenlememek için görev sahibini paylaş. Oyun varlıkları Git LFS üzerinden gelir.
 
+OpenCode varsayılan olarak `godot/` içindeki hazır modellerin hareket, fizik ve etkileşim işlerini yürütür. Hikâye, görev veya çevre üretimini yalnızca kullanıcının o işe verdiği açık talimatla yapar. Bu sınır Codex, Antigravity ve Claude için genel bir yasak değildir. Her ajan yine kullanıcı talimatına ve `AGENTS.md` kurallarına uyar.
+
+Oğulun oluşturduğu atölye/temizlik çalışması ayrı `opencode/atolye` dalında korunur. Başka bilgisayarda henüz commit edilmediyse o bilgisayarda önce dosyalar denetlenir, sonra yalnızca ilgili dosyalar bu dala commit edilip push edilir. Mevcut `main` dosyalarının üzerine kopyalanmaz. Atölyenin ana oyuna bağlanması ayrı bir karar ve değişiklik isteğidir. Bu işin sahipliği oğul/OpenCode tarafında kalır; diğer ajanlar aynı atölye sahnesini eşzamanlı düzenlemez.
+
 İş bitince ilgili testleri çalıştır, görev dalını `origin` üzerine gönder ve GitHub değişiklik isteği aç. Değişiklikleri `main` dalına yalnızca güncel dal üzerinde testler geçtikten ve GitHub çakışma göstermedikten sonra birleştir. İki ajan aynı anda `main` dalına doğrudan push yapmaz. Başarısız `push`, `pull` veya birleştirmede `--force`, `reset --hard` ve otomatik dosya silme kullanma. Durumu kullanıcıya bildir.
 
 ## Yedekleme doğrulaması
