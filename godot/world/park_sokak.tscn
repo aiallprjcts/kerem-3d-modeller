@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/static_glb_world.gd" id="1"]
+
+[node name="ParkSokakWorld" type="Node3D"]
+script = ExtResource("1")
+repo_glb_path = "source/Park-Sokak.glb"
+add_infinite_ground_plane = true
+ground_plane_y = 0.0

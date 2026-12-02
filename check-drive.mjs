@@ -225,25 +225,23 @@ try {
     if (courtyard === 'Avluda serbest sürüş') break;
   }
   assert.equal(courtyard, 'Avluda serbest sürüş');
-  // Manuel kare moduna geçildiği için gerçek zamanlı beklemek yerine kareleri
-  // kendimiz ilerletiyoruz (yavaş/headless GPU'larda deterministik sonuç).
+  // Avlu moduna geçişte sayfa yeniden yükleniyor; oyun döngüsü kare üretmeye
+  // başlamadan gaz vermek yanıltıcı olur (yavaş/headless GPU'da yükleme uzun sürer).
+  for (let i = 0; i < 40; i++) {
+    const before = await read('window.kepsutDebug.info().frames');
+    await wait(300);
+    const after = await read('window.kepsutDebug.info().frames');
+    if (after - before >= 5) break;
+  }
   await key('keyDown', 'KeyW', 'w');
-  await wait(120);
-  const courtyardDebug = await read(`(() => {
-    const info = window.kepsutDebug.info();
-    const before = document.querySelector('#speed').textContent;
-    for (let i = 0; i < 70; i++) window.stepGame();
-    return {
-      before,
-      after: document.querySelector('#speed').textContent,
-      mission: document.querySelector('#mission').textContent,
-      camera: document.querySelector('#camera').textContent,
-      info,
-    };
-  })()`);
-  const courtyardSpeed = Number(await read('document.querySelector("#speed").textContent'));
+  let courtyardSpeed = 0;
+  for (let i = 0; i < 20; i++) {
+    await wait(200);
+    courtyardSpeed = Number(await read('document.querySelector("#speed").textContent'));
+    if (courtyardSpeed > 0) break;
+  }
   await key('keyUp', 'KeyW', 'w');
-  assert.ok(courtyardSpeed > 0, 'Vehicle should accelerate in the courtyard ' + JSON.stringify(courtyardDebug));
+  assert.ok(courtyardSpeed > 0, 'Vehicle should accelerate in the courtyard');
   await tap('KeyR', 'r');
   await wait(300);
   await read('document.querySelector("#audio").click()');

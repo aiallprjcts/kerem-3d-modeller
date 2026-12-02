@@ -36,3 +36,11 @@ Kullanıcı mesajında **`Godot`** kelimesi (veya sesli yazdırma kaynaklı `god
 3. `KALITE.md` (Görev etiketi + görsel/sayısal kanıt zorunluluğu)
 4. `WORKING.md` (Kırılmaz test sözleşmesi)
 5. `FABLE_5.2_ORKESTRA_TALIMATNAMESI.md` (Tekrarlayan hatalarda kod kilidi ve orkestrasyon)
+
+---
+
+## 3. OpenCode ile oynanabilir prototipi açma
+
+Kullanıcı “oynanabilir prototipi aç” dediğinde kökteki mevcut Three.js oyununu başlat. Önce `README.md` dosyasındaki kurulum adımlarını izle. İlk klonda `git lfs pull` ve `npm ci` çalıştır. `source/Mitsubishi_RVR_2026_ES_FWD.glb` dosyasının Git LFS işaretçisi yerine gerçek model olduğunu doğrula.
+
+Depo kökünden `npm start` çalıştır. Sunucunun yazdırdığı yerel adresi tarayıcıda aç ve `#mission` alanında “Altın çizgili alana paralel park et.” metni ile etkin **Garaj** düğmesini görerek yüklenmeyi doğrula. Kullanıcıya açık oyun bağlantısını ve temel sürüş tuşlarını bildir. Sunucuyu oyun açık kaldığı sürece çalışır durumda tut. 4173 doluysa `KEPSUT_PORT` ile boş bir port seç ve yazdırılan adresi kullan. Bu açma işlemi mevcut oyunu çalıştırır, kaynak kodda değişiklik gerektirmez.

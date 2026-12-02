@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/kepsut_vehicle_rig.gd" id="1"]
+
+[node name="MitsubishiRVR" type="RigidBody3D"]
+script = ExtResource("1")
+vehicle_id = "rvr"
+player_controlled = true

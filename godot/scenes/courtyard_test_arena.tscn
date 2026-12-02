@@ -1,0 +1,63 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/arena_controller.gd" id="1"]
+[ext_resource type="PackedScene" path="res://world/park_sokak.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://vehicles/rvr.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://vehicles/crafter.tscn" id="4"]
+[ext_resource type="Script" path="res://scripts/vehicle_camera_rig.gd" id="5"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_kepsut"]
+sky_top_color = Color(0.28, 0.50, 0.78, 1)
+sky_horizon_color = Color(0.68, 0.78, 0.88, 1)
+ground_bottom_color = Color(0.22, 0.23, 0.22, 1)
+ground_horizon_color = Color(0.55, 0.58, 0.60, 1)
+
+[sub_resource type="Sky" id="Sky_kepsut"]
+sky_material = SubResource("ProceduralSkyMaterial_kepsut")
+
+[sub_resource type="Environment" id="Environment_kepsut"]
+background_mode = 2
+sky = SubResource("Sky_kepsut")
+ambient_light_source = 3
+ambient_light_sky_contribution = 0.75
+tonemap_mode = 3
+tonemap_exposure = 0.95
+
+[node name="CourtyardTestArena" type="Node3D"]
+script = ExtResource("1")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_kepsut")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.819152, -0.40558, 0.40558, 0, 0.707107, 0.707107, -0.573576, -0.579228, 0.579228, 0, 18, 0)
+light_color = Color(1, 0.97, 0.92, 1)
+light_energy = 1.15
+shadow_enabled = true
+directional_shadow_max_distance = 90.0
+
+[node name="ParkSokakWorld" parent="." instance=ExtResource("2")]
+
+[node name="Vehicles" type="Node3D" parent="."]
+
+[node name="MitsubishiRVR" parent="Vehicles" instance=ExtResource("3")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 1.8, 0.12, 14.5)
+
+[node name="VWCrafter" parent="Vehicles" instance=ExtResource("4")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 5.6, 0.12, 14.5)
+
+[node name="VehicleCameraRig" type="Node3D" parent="."]
+script = ExtResource("5")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="TelemetryPanel" type="PanelContainer" parent="HUD"]
+offset_left = 16.0
+offset_top = 14.0
+offset_right = 880.0
+offset_bottom = 126.0
+
+[node name="TelemetryLabel" type="Label" parent="HUD/TelemetryPanel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Yükleniyor..."
