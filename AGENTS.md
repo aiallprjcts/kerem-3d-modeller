@@ -46,3 +46,9 @@ Kullanıcı “oynanabilir prototipi aç” dediğinde kökteki mevcut Three.js 
 Depo kökünden `npm start` çalıştır. Sunucunun yazdırdığı yerel adresi tarayıcıda aç ve `#mission` alanında “Altın çizgili alana paralel park et.” metni ile etkin **Garaj** düğmesini görerek yüklenmeyi doğrula. Kullanıcıya açık oyun bağlantısını ve temel sürüş tuşlarını bildir. Sunucuyu oyun açık kaldığı sürece çalışır durumda tut. 4173 doluysa `KEPSUT_PORT` ile boş bir port seç ve yazdırılan adresi kullan. Bu açma işlemi mevcut oyunu çalıştırır, kaynak kodda değişiklik gerektirmez.
 
 Codex, OpenCode, Google Antigravity ve Claude ile ortak GitHub çalışma düzeni için `COLLABORATION.md` dosyasını oku. Oyun açma isteğinde tüm ajanlar aynı web prototipini başlatır.
+
+## 4. OpenCode görev sınırı ve atölye çalışması
+
+OpenCode'un bu projedeki varsayılan geliştirme görevi, mevcut Blender modellerinin Godot içindeki hareketi, fiziği, animasyonu ve etkileşimidir. Kullanıcının açıkça verdiği görev dışında yeni hikâye, görev, bina, atölye, temizlik sistemi veya oyun içeriği tasarlayıp uygulamaz. Bir istek kapsamı belirsizse önce önerisini ve etkilenecek dosyaları sunar, onaydan sonra uygular. Kullanıcı OpenCode'a açıkça başka bir iş verirse o işi yapabilir.
+
+Oğul tarafından yapılmış atölye/temizlik çalışması kullanıcı tarafından korunmaya değer bulunmuştur. Çalışma GitHub'a geldiğinde dosyaları kendi dalında sakla; ana oyuna otomatik bağlama veya mevcut hikâyenin yerine koyma. Kullanıcı atölyeyi oyuna ekleme kararı verdiğinde mevcut hikâyeye uyumunu ve testlerini değerlendir. Codex, Antigravity ve Claude kullanıcıdan gelen açık oyun geliştirme görevlerini üstlenebilir. Ortak dosya sahipliği ve dal kuralları `COLLABORATION.md` içindedir.

@@ -27,13 +27,13 @@ Detaylı teknik referanslar (Godot kelimesi geçtiği anda okunması zorunludur)
 
 ## 2. İKİ BİLGİSAYARLI ÇAKIŞMASIZ GITHUB DÜZENİ
 
-1. **Three.js Koruması:** Kök dizindeki çalışan web prototipini (`drive.mjs`, `check-*.mjs`, `vehicle-specs.mjs`, `drivetrain-sim.mjs`, `flight-fdm.mjs`, `human-rig.mjs`) **asla silme veya değiştirme**. Bu dosyalar Godot'ya aktarılacak gerçek mühendislik ve fizik matematiğinin referansıdır.
+1. **Three.js Koruması:** Kök dizindeki çalışan web prototipini (`drive.mjs`, `check-*.mjs`, `vehicle-specs.mjs`, `drivetrain-sim.mjs`, `flight-fdm.mjs`, `human-rig.mjs`) mevcut Godot fizik görevi kapsamında değiştirme. Kullanıcı açıkça web prototipi görevi verdiğinde ilgili dosyalar düzenlenebilir. Bu dosyalar Godot'ya aktarılacak mühendislik ve fizik matematiğinin referansıdır.
 2. **Modüler Sahne İzolasyonu (`godot/`):** İki bilgisayarın aynı `.tscn` dosyasında çakışmaması için her varlık ayrı bir **Inherited Scene (Miras Alınmış Sahne)** olarak tutulur:
    - `godot/vehicles/rvr.tscn`, `crafter.tscn`, `r34.tscn`, `kodiak.tscn`, `yeti.tscn`, `vaz.tscn`
    - `godot/aircraft/kaan.tscn`
    - `godot/characters/human.tscn`
    - `godot/world/kasapzade.tscn`, `park_sokak.tscn`
-3. **Dal (Branch) Akışı:** İşe başlarken güncel `main` dalını çek (`git pull --rebase origin main`), kısa ömürlü görev dalında çalış (`godot-baba/<gorev>`, `godot-kerem/<gorev>` veya `godot-dev`) ve doğrulandıktan sonra birleştir. `godot/.godot/` önbellek klasörü `.gitignore` içindedir; asla repoya eklenmez.
+3. **Dal (Branch) Akışı:** `COLLABORATION.md` içindeki akışı uygula. Temiz `main` üzerinde `npm run sync` kullan, sonra göreve özel dal ve ayrı çalışma klasörü aç. Yerel değişiklikler varken `pull --rebase` veya otomatik birleştirme yapma. `godot/.godot/` önbellek klasörü `.gitignore` içindedir; repoya eklenmez.
 
 ---
 
@@ -54,6 +54,8 @@ Gerçek ikili `.glb` taramasına göre hareket parçaları hazır olan modellerl
 
 ## 4. ÇALIŞMA KURALI: VARSAYMA, SOR VE ONAY AL
 
-Hiçbir yapay zekâ ajanı bu dosyayı okuyup kendi başına kod yazmaya başlamaz:
+OpenCode bu dosyayı okuyup kendi başına yeni oyun içeriği yazmaya başlamaz:
 1. Kullanıcının hangi araç veya hareket mekaniği üzerinde çalışmak istediğini netleştir; en ufak belirsizlik varsa **varsayma, sor**.
 2. Uygulamaya geçmeden önce `KALITE.md` formatında **Görev Etiketi** sun ve açık onay al.
+
+OpenCode'un varsayılan işi mevcut hazır modellerde Godot hareket ve fizik geliştirmesidir. Oğulun daha önce oluşturduğu atölye/temizlik çalışması korunur; kullanıcı isteyene kadar ana hikâyeye bağlanmaz. Atölyeyi ayrı `opencode/atolye` dalında paylaşma ve çakışmadan değerlendirme akışı `COLLABORATION.md` içindedir.
