@@ -1,0 +1,105 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/main_menu.gd" id="1"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.10, 0.12, 0.13, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(620, 0)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="CenterContainer/Card"]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/Card/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="CenterContainer/Card/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "KEPSUT — USTA SÜRÜŞÜ & TEŞHİS"
+
+[node name="Subtitle" type="Label" parent="CenterContainer/Card/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Dedenin atölyesinden sokağa · Godot 4.7.2 + Jolt Physics (60 Hz Pil Dostu)"
+
+[node name="VehicleRow" type="HBoxContainer" parent="CenterContainer/Card/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="VehicleLabel" type="Label" parent="CenterContainer/Card/Margin/VBox/VehicleRow"]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+text = "Başlangıç Aracı:"
+
+[node name="VehicleOption" type="OptionButton" parent="CenterContainer/Card/Margin/VBox/VehicleRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PerfRow" type="HBoxContainer" parent="CenterContainer/Card/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PerfLabel" type="Label" parent="CenterContainer/Card/Margin/VBox/PerfRow"]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+text = "Pil & Grafik:"
+
+[node name="PerfOption" type="OptionButton" parent="CenterContainer/Card/Margin/VBox/PerfRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="InfoLabel" type="Label" parent="CenterContainer/Card/Margin/VBox"]
+layout_mode = 2
+autowrap_mode = 2
+text = "..."
+
+[node name="ControlsHelp" type="Label" parent="CenterContainer/Card/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Sürüş: WASD / Oklar · El Freni: Boşluk · Kamera: C · Araç Değiştir: V · Far: L · Sinyal: Z/X/V · Korna: N · Arıza Teşhis: F1-F4 · Menü: ESC"
+
+[node name="Buttons" type="HBoxContainer" parent="CenterContainer/Card/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="StartButton" type="Button" parent="CenterContainer/Card/Margin/VBox/Buttons"]
+custom_minimum_size = Vector2(200, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Sürüşe Başla"
+
+[node name="QuitButton" type="Button" parent="CenterContainer/Card/Margin/VBox/Buttons"]
+custom_minimum_size = Vector2(120, 42)
+layout_mode = 2
+text = "Çıkış"

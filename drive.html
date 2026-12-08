@@ -6,7 +6,7 @@
 <title>Kepsut Sürüşü</title>
 <script type="importmap">{"imports":{"three":"/three.mjs"}}</script>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#1e292a;color:#f7f2e7;font:15px system-ui}canvas{display:block}header,aside,footer{position:fixed;background:#182322eb;border:1px solid #d8c69c55;border-radius:12px;padding:14px 18px;z-index:1}header{top:16px;left:16px}h1{font-size:22px;margin:0}p{margin:5px 0 0}aside{top:16px;right:16px;text-align:right}strong{font-size:27px}footer{bottom:16px;left:16px;max-width:calc(100% - 32px)}a{color:#dfcb9c}kbd{color:#f9dba0}button{font:inherit;color:inherit;background:#354341;border:1px solid #798b84;border-radius:6px;padding:5px 10px;margin-top:8px;cursor:pointer}@media(max-width:500px){header,aside,footer{padding:8px}h1{font-size:17px}}
+*{box-sizing:border-box}body{margin:0;background:#1e292a;color:#f7f2e7;font:13.5px/1.35 system-ui}canvas{display:block}header,aside,footer{position:fixed;background:#141e1dcc;backdrop-filter:blur(6px);border:1px solid #d8c69c38;border-radius:10px;padding:10px 14px;z-index:1}header{top:12px;left:12px}h1{font-size:18px;margin:0}p{margin:4px 0 0}aside{top:12px;right:12px;text-align:right}strong{font-size:23px}footer{bottom:12px;left:12px;max-width:min(460px,54vw);font-size:12px;opacity:0.86}a{color:#dfcb9c}kbd{color:#f9dba0}button{font:inherit;color:inherit;background:#2f3d3b;border:1px solid #798b8488;border-radius:6px;padding:4px 9px;margin-top:6px;cursor:pointer}@media(max-width:500px){header,aside,footer{padding:8px}h1{font-size:16px}}
 </style>
 <style>
 #minimap{width:164px;height:146px;margin-top:9px;border-radius:8px;max-width:24vw;max-height:22vh}
@@ -30,10 +30,9 @@
 <label>Koltuk ısıtma <select id="seat"><option value="0">Kapalı</option><option>1</option><option>2</option><option>3</option></select></label></p><p id="temperatures"></p></details>
 <details><summary>Aras Kargo</summary><button id="dispatch">Teslimat al</button> <button id="hatch">Bagaj (B)</button> <button id="parcel">Koli işlemi (K)</button><p id="delivery" role="status"></p></details></section>
 <style>#instruments{position:fixed;z-index:2;top:185px;left:16px;max-width:min(350px,80vw);background:#172323ed;padding:9px 12px;border-radius:9px;font-size:13px}#instruments label{display:inline-block}#instruments meter{width:50px}#instruments summary{cursor:pointer;margin:5px 0}#instruments b{color:#73827b}#instruments b.lit{color:#68ff99}body:has(#garage:not([hidden])) #instruments{display:none}</style>
-<footer><kbd>WASD</kbd> / <kbd>↑↓←→</kbd> Sürüş · <kbd>Boşluk</kbd> Fren / uçakta tırman · <kbd>C</kbd> Kamera · <kbd>R</kbd> Başa dön
-<p>Kamerayı çevirmek için oyun alanında sürükle.</p>
-<p id="interaction" role="status"><kbd>F</kbd> Araçtan in / bin · <kbd>G</kbd> Kapı · <kbd>H</kbd> Kaput · <kbd>B</kbd> Bagaj</p>
-<p><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · Cepheler ve park alanı temsili</p></footer>
+<footer><kbd>WASD</kbd> Sür · <kbd>Boşluk</kbd> Fren · <kbd>C</kbd> Kamera · <kbd>L</kbd> Far · <kbd>Z/X/V</kbd> Sinyal · <kbd>N</kbd> Korna · <kbd>R</kbd> Sıfırla
+<p id="interaction" role="status"><kbd>F</kbd> İn/Bin · <kbd>G</kbd> Kapı · <kbd>H</kbd> Kaput · <kbd>B</kbd> Bagaj</p>
+<p style="font-size:11px;opacity:0.7"><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></p></footer>
 <button id="garage-open" style="position:fixed;bottom:16px;right:16px;z-index:2" disabled>Garaj</button>
 <section id="garage" hidden style="position:fixed;left:16px;bottom:16px;background:#172323f5;color:white;padding:18px;border-radius:12px;z-index:3">
 <h2 style="margin:0 0 10px">Kepsut Garajı</h2>

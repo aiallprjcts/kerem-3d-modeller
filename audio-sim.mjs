@@ -78,7 +78,63 @@ export function createSimAudio(buttonElement) {
     src.stop(when+duration);
   }
   function suspensionHit(strength=1) { burst(94,.19,clamp(strength,0,1)*1.3,'lowpass'); }
-  return {toggle,dopplerFactor,suspensionHit,
+  function horn(vehicleId=id, inside=Boolean(last.inside)) {
+    if (!enabled) return;
+    const profiles = {
+      rvr: { f1: 410, f2: 515, dur: 0.28, wave: 'sawtooth', gain: 0.08, air: 0 },
+      r34: { f1: 440, f2: 554, dur: 0.25, wave: 'sawtooth', gain: 0.085, air: 0 },
+      crafter: { f1: 392, f2: 494, dur: 0.34, wave: 'sawtooth', gain: 0.095, air: 0 },
+      kodiak: { f1: 185, f2: 233, dur: 0.55, wave: 'sawtooth', gain: 0.13, air: 0.06 },
+      yeti: { f1: 400, f2: 500, dur: 0.28, wave: 'sawtooth', gain: 0.085, air: 0 },
+      vaz: { f1: 350, f2: 445, dur: 0.26, wave: 'square', gain: 0.075, air: 0 },
+    };
+    const p = profiles[vehicleId] ?? profiles.rvr;
+    const vol = p.gain * (inside ? 0.52 : 1.0);
+    const when = ctx.currentTime;
+    for (const freq of [p.f1, p.f2]) {
+      const osc = ctx.createOscillator();
+      const filter = ctx.createBiquadFilter();
+      const gain = ctx.createGain();
+      osc.type = p.wave;
+      osc.frequency.value = freq;
+      filter.type = 'lowpass';
+      filter.frequency.value = vehicleId === 'kodiak' ? 1100 : 2100;
+      gain.gain.setValueAtTime(0.0001, when);
+      gain.gain.exponentialRampToValueAtTime(vol, when + 0.015);
+      gain.gain.setValueAtTime(vol, when + p.dur - 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, when + p.dur);
+      osc.connect(filter).connect(gain).connect(cabin);
+      osc.onended = () => { osc.disconnect(); filter.disconnect(); gain.disconnect(); };
+      osc.start(when);
+      osc.stop(when + p.dur);
+    }
+    if (p.air > 0) burst(2100, p.dur * 0.85, p.air * (inside ? 0.5 : 1), 'bandpass');
+  }
+  function signalTick(vehicleId=id, on=true, inside=Boolean(last.inside)) {
+    const profiles = {
+      kodiak: [520, 410, 0.065],
+      vaz: [1120, 880, 0.042],
+      crafter: [680, 560, 0.048],
+      yeti: [700, 580, 0.045],
+      r34: [840, 690, 0.040],
+      rvr: [790, 660, 0.040],
+    };
+    const [hzOn, hzOff, vol] = profiles[vehicleId] ?? profiles.rvr;
+    burst(on ? hzOn : hzOff, 0.036, vol * (inside ? 1.0 : 0.65), 'bandpass', true);
+  }
+  function doorSound(vehicleId=id, opening=false, inside=Boolean(last.inside)) {
+    const profiles = {
+      vaz: { hz: opening ? 420 : 185, dur: opening ? 0.11 : 0.14, gain: 0.42 },
+      kodiak: { hz: opening ? 240 : 105, dur: opening ? 0.14 : 0.22, gain: 0.62 },
+      crafter: { hz: opening ? 520 : 145, dur: opening ? 0.22 : 0.20, gain: 0.55 },
+      r34: { hz: opening ? 340 : 160, dur: opening ? 0.11 : 0.16, gain: 0.48 },
+      yeti: { hz: opening ? 290 : 125, dur: opening ? 0.11 : 0.17, gain: 0.50 },
+      rvr: { hz: opening ? 310 : 135, dur: opening ? 0.11 : 0.17, gain: 0.48 },
+    };
+    const p = profiles[vehicleId] ?? profiles.rvr;
+    burst(p.hz, p.dur, p.gain * (inside ? 0.72 : 1.0), opening ? 'bandpass' : 'lowpass');
+  }
+  return {toggle,dopplerFactor,suspensionHit,horn,signalTick,doorSound,
     setVehicle(next) {
       if(next && id!==next) {id=next; lastSuspension=undefined; publish();}
     },

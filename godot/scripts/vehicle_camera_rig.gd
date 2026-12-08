@@ -51,6 +51,7 @@ func set_target(vehicle: RigidBody3D) -> void:
 	_orbit_yaw = 0.0
 	_head_offset = Vector3.ZERO
 	if target_vehicle != null:
+		target_vehicle.set("inside_cabin", mode == Mode.COCKPIT)
 		var v_spec: Dictionary = target_vehicle.get("spec")
 		if v_spec != null and not v_spec.is_empty():
 			var chase_vec: Vector3 = v_spec.get("camera_chase", Vector3(0.0, 2.35, -6.8))
@@ -73,6 +74,8 @@ func set_mode(next_mode: int) -> void:
 	_chase_cam.current = (mode == Mode.CHASE)
 	_cockpit_cam.current = (mode == Mode.COCKPIT)
 	_rear_cam.current = (mode == Mode.REAR)
+	if target_vehicle != null and is_instance_valid(target_vehicle):
+		target_vehicle.set("inside_cabin", mode == Mode.COCKPIT)
 
 func get_mode_label() -> String:
 	match mode:
@@ -124,7 +127,8 @@ func _process(delta: float) -> void:
 	_head_pitch = lerpf(_head_pitch, clampf(acc.z * 0.008, -0.09, 0.09), 1.0 - exp(-8.0 * delta))
 	_head_roll = lerpf(_head_roll, clampf(-acc.x * 0.010, -0.08, 0.08), 1.0 - exp(-8.0 * delta))
 
-	var eye_world := v_tf * (eye_local + _head_offset)
+	var cobble_jitter := sin(Time.get_ticks_msec() * 0.045) * clampf(speed_kmh / 60.0, 0.0, 1.0) * 0.0022
+	var eye_world := v_tf * (eye_local + _head_offset + Vector3(0.0, cobble_jitter, 0.0))
 	_cockpit_cam.global_position = eye_world
 	var look_ahead := eye_world + b.z * 12.0 - b.y * (0.65 - _head_pitch * 8.0) + b.x * (-steer_val * 1.1)
 	_cockpit_cam.look_at(look_ahead, (b.y + b.x * _head_roll).normalized())

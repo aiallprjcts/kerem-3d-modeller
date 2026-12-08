@@ -75,6 +75,7 @@ export const VEHICLES = [
     rotation: [-Math.PI / 2, 0, 0],
     paint: { materials: ['carpaint'] },
     darkInterior: ['interior'],
+    hideMaterials: ['Material__1', 'Material__2', 'Material__3', 'Material__4'],
     glass: /^(clearglass|windowglass|green)$/i,
     wheels: { mode: 'individual', match: /^Object_(112|114)$/, axis: 'x', radius: 0.33, steer: false },
     panels: {},
@@ -986,7 +987,7 @@ export function prepareVehicle(source, config, plateMaterial) {
 
   // Kare başına çizim çağrısını düşür: sabit parçaları malzeme başına birleştir.
   const meshesBefore = countMeshes(model);
-  const mergedGroups = mergeStaticMeshes(model, glass);
+  const mergedGroups = mergeStaticMeshes(model, [...glass, steerPivot, ...needles]);
   const meshStats = { before: meshesBefore, after: countMeshes(model), mergedGroups };
 
   return {

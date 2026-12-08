@@ -141,7 +141,8 @@ export function createVehicleLighting(carGroup, spec) {
     const rearPoint = anchor[`rear${side.key}`];
 
     // Ön far: görünür cam + iki ayrı spot konisi.
-    const headLens = makeLens(headMaterial, frontPoint, [0.15, 0.085, 0.055]);
+    const headLens = makeLens(headMaterial, frontPoint, [0.11, 0.058, 0.028]);
+    headLens.visible = false;
     const beam = new T.SpotLight(0xfff2d2, 0, 64, 0.42, 0.55, 1.25);
     beam.position.copy(frontPoint);
     beam.castShadow = false;
@@ -149,45 +150,53 @@ export function createVehicleLighting(carGroup, spec) {
     target.position.set(frontPoint.x * 1.35, Math.max(0.05, frontPoint.y * 0.2), frontPoint.z + 30);
     group.add(beam, target);
     beam.target = target;
-    const flare = makeFlare(frontPoint.clone().add(new T.Vector3(0, 0.01, 0.09)), 0xfff1c2, 0.95);
+    const flare = makeFlare(frontPoint.clone().add(new T.Vector3(0, 0.01, 0.06)), 0xfff1c2, 0.85);
     headlights.push({ side: side.key, lens: headLens, beam, target, flare, position: frontPoint.clone() });
 
-    // Ön sinyal (farın dış köşesinde).
+    // Ön sinyal (farın köşesinde, kaporta sınırları içinde).
     const frontSignalMaterial = side.key === 'Left' ? signalMaterialFrontLeft : signalMaterialFrontRight;
+    const frontSignalMesh = makeLens(frontSignalMaterial,
+      new T.Vector3(frontPoint.x * 0.98, frontPoint.y - 0.04, frontPoint.z + 0.01), [0.065, 0.04, 0.025]);
+    frontSignalMesh.visible = false;
     frontSignalLenses.push({
       material: frontSignalMaterial,
-      mesh: makeLens(frontSignalMaterial,
-        new T.Vector3(frontPoint.x * 1.34, frontPoint.y - 0.05, frontPoint.z + 0.03), [0.09, 0.055, 0.04]),
+      mesh: frontSignalMesh,
     });
 
     // Stop lambası.
     const brakeMaterial = side.key === 'Left' ? brakeMaterialLeft : brakeMaterialRight;
-    const brakeFlare = makeFlare(rearPoint.clone().add(new T.Vector3(0, 0, -0.08)), 0xff2a12, 0.55);
+    const brakeMesh = makeLens(brakeMaterial, rearPoint, [0.125, 0.055, 0.028]);
+    brakeMesh.visible = false;
+    const brakeFlare = makeFlare(rearPoint.clone().add(new T.Vector3(0, 0, -0.05)), 0xff2a12, 0.48);
     brakeLights.push({
       material: brakeMaterial,
-      mesh: makeLens(brakeMaterial, rearPoint, [0.17, 0.075, 0.05]),
+      mesh: brakeMesh,
       flare: brakeFlare,
     });
     brakeFlares.push(brakeFlare);
 
     // Geri vites lambası (stop lambasının iç tarafında, beyaz).
     const reverseMaterial = side.key === 'Left' ? reverseMaterialLeft : reverseMaterialRight;
+    const reverseMesh = makeLens(reverseMaterial,
+      new T.Vector3(rearPoint.x * 0.55, rearPoint.y - 0.02, rearPoint.z - 0.01), [0.075, 0.048, 0.028]);
+    reverseMesh.visible = false;
     const reverseFlare = makeFlare(
-      new T.Vector3(rearPoint.x * 0.55, rearPoint.y - 0.02, rearPoint.z - 0.09), 0xffffff, 0.4);
+      new T.Vector3(rearPoint.x * 0.55, rearPoint.y - 0.02, rearPoint.z - 0.06), 0xffffff, 0.36);
     reverseLights.push({
       material: reverseMaterial,
-      mesh: makeLens(reverseMaterial,
-        new T.Vector3(rearPoint.x * 0.55, rearPoint.y - 0.02, rearPoint.z - 0.01), [0.085, 0.055, 0.04]),
+      mesh: reverseMesh,
       flare: reverseFlare,
     });
     reverseFlares.push(reverseFlare);
 
-    // Arka sinyal (stop lambasının dış köşesi).
+    // Arka sinyal (stop lambasının dış köşesi, kaporta içinde).
     const rearSignalMaterial = side.key === 'Left' ? signalMaterialRearLeft : signalMaterialRearRight;
+    const rearSignalMesh = makeLens(rearSignalMaterial,
+      new T.Vector3(rearPoint.x * 0.96, rearPoint.y + 0.01, rearPoint.z - 0.01), [0.06, 0.04, 0.025]);
+    rearSignalMesh.visible = false;
     rearSignalLenses.push({
       material: rearSignalMaterial,
-      mesh: makeLens(rearSignalMaterial,
-        new T.Vector3(rearPoint.x * 1.08, rearPoint.y + 0.02, rearPoint.z - 0.02), [0.075, 0.05, 0.035]),
+      mesh: rearSignalMesh,
     });
   }
 
@@ -212,6 +221,7 @@ export function createVehicleLighting(carGroup, spec) {
     const beamIntensity = headOn ? 22 + 34 * night : 0;
     headMaterial.emissiveIntensity = headOn ? 2.4 + 4.6 * night : 0;
     for (const head of headlights) {
+      head.lens.visible = headOn;
       head.beam.intensity = beamIntensity;
       head.flare.material.opacity = headOn ? 0.22 + 0.78 * night : 0;
       head.flare.visible = headOn;
@@ -222,11 +232,13 @@ export function createVehicleLighting(carGroup, spec) {
     );
     const gear = Number(telemetry?.gear ?? 1);
     const reversing = Boolean(telemetry?.reverseLights ?? telemetry?.reverse ?? gear < 0);
-    const brakeGlow = braking ? 5.6 : 0.16 + 0.5 * night;
+    const tailGlow = headOn ? 0.55 + 0.35 * night : 0;
+    const brakeGlow = braking ? 5.2 : tailGlow;
     brakeMaterialLeft.emissiveIntensity = brakeGlow;
     brakeMaterialRight.emissiveIntensity = brakeGlow;
     brakePoint.intensity = braking ? 4.2 : 0;
     for (const brake of brakeLights) {
+      brake.mesh.visible = braking || headOn;
       brake.flare.material.opacity = braking ? 0.55 + 0.35 * night : 0;
       brake.flare.visible = braking;
     }
@@ -236,6 +248,7 @@ export function createVehicleLighting(carGroup, spec) {
     reverseMaterialRight.emissiveIntensity = reverseGlow;
     reversePoint.intensity = reversing ? 3.2 : 0;
     for (const light of reverseLights) {
+      light.mesh.visible = reversing;
       light.flare.material.opacity = reversing ? 0.6 : 0;
       light.flare.visible = reversing;
     }
@@ -243,13 +256,20 @@ export function createVehicleLighting(carGroup, spec) {
     const hazard = Boolean(telemetry?.hazards);
     const leftBlink = hazard || Boolean(telemetry?.signalLeft ?? telemetry?.leftSignal ?? telemetry?.left);
     const rightBlink = hazard || Boolean(telemetry?.signalRight ?? telemetry?.rightSignal ?? telemetry?.right);
-    const blinkOn = (nowMs() % 820) < 410;
-    const leftOn = leftBlink && blinkOn;
-    const rightOn = rightBlink && blinkOn;
+    const blinkOn = telemetry?.signalPhase !== undefined
+      ? Boolean(telemetry.signalPhase)
+      : (nowMs() % 820) < 410;
+    const nativeTurns = Boolean(spec?.hasNativeTurnSignals);
+    const leftOn = !nativeTurns && leftBlink && blinkOn;
+    const rightOn = !nativeTurns && rightBlink && blinkOn;
     signalMaterialFrontLeft.emissiveIntensity = leftOn ? 5.5 : 0;
     signalMaterialRearLeft.emissiveIntensity = leftOn ? 4.5 : 0;
     signalMaterialFrontRight.emissiveIntensity = rightOn ? 5.5 : 0;
     signalMaterialRearRight.emissiveIntensity = rightOn ? 4.5 : 0;
+    if (frontSignalLenses[0]) frontSignalLenses[0].mesh.visible = leftOn;
+    if (rearSignalLenses[0]) rearSignalLenses[0].mesh.visible = leftOn;
+    if (frontSignalLenses[1]) frontSignalLenses[1].mesh.visible = rightOn;
+    if (rearSignalLenses[1]) rearSignalLenses[1].mesh.visible = rightOn;
   }
 
   function dispose() {

@@ -1,16 +1,19 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/arena_controller.gd" id="1"]
 [ext_resource type="PackedScene" path="res://world/park_sokak.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://vehicles/rvr.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://vehicles/crafter.tscn" id="4"]
-[ext_resource type="Script" path="res://scripts/vehicle_camera_rig.gd" id="5"]
+[ext_resource type="PackedScene" path="res://vehicles/r34.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://vehicles/kodiak.tscn" id="6"]
+[ext_resource type="Script" path="res://scripts/vehicle_camera_rig.gd" id="7"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_kepsut"]
-sky_top_color = Color(0.28, 0.50, 0.78, 1)
-sky_horizon_color = Color(0.68, 0.78, 0.88, 1)
-ground_bottom_color = Color(0.22, 0.23, 0.22, 1)
-ground_horizon_color = Color(0.55, 0.58, 0.60, 1)
+sky_top_color = Color(0.26, 0.45, 0.72, 1)
+sky_horizon_color = Color(0.84, 0.76, 0.68, 1)
+ground_bottom_color = Color(0.24, 0.22, 0.20, 1)
+ground_horizon_color = Color(0.68, 0.62, 0.56, 1)
+sun_angle_max = 28.0
 
 [sub_resource type="Sky" id="Sky_kepsut"]
 sky_material = SubResource("ProceduralSkyMaterial_kepsut")
@@ -19,9 +22,15 @@ sky_material = SubResource("ProceduralSkyMaterial_kepsut")
 background_mode = 2
 sky = SubResource("Sky_kepsut")
 ambient_light_source = 3
-ambient_light_sky_contribution = 0.75
+ambient_light_sky_contribution = 0.72
 tonemap_mode = 3
-tonemap_exposure = 0.95
+tonemap_exposure = 1.02
+fog_enabled = false
+sdfgi_enabled = false
+ssao_enabled = false
+ssil_enabled = false
+glow_enabled = false
+volumetric_fog_enabled = false
 
 [node name="CourtyardTestArena" type="Node3D"]
 script = ExtResource("1")
@@ -30,11 +39,11 @@ script = ExtResource("1")
 environment = SubResource("Environment_kepsut")
 
 [node name="SunLight" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.819152, -0.40558, 0.40558, 0, 0.707107, 0.707107, -0.573576, -0.579228, 0.579228, 0, 18, 0)
-light_color = Color(1, 0.97, 0.92, 1)
-light_energy = 1.15
+transform = Transform3D(0.766044, -0.321394, 0.55667, 0, 0.866025, 0.5, -0.642788, -0.383022, 0.663414, 0, 18, 0)
+light_color = Color(1, 0.90, 0.74, 1)
+light_energy = 1.25
 shadow_enabled = true
-directional_shadow_max_distance = 90.0
+directional_shadow_max_distance = 45.0
 
 [node name="ParkSokakWorld" parent="." instance=ExtResource("2")]
 
@@ -46,18 +55,74 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 1.8, 0.12, 14.5)
 [node name="VWCrafter" parent="Vehicles" instance=ExtResource("4")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 5.6, 0.12, 14.5)
 
+[node name="NissanR34" parent="Vehicles" instance=ExtResource("5")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2.0, 0.12, 14.5)
+
+[node name="ChevroletKodiak" parent="Vehicles" instance=ExtResource("6")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -6.4, 0.12, 14.5)
+
 [node name="VehicleCameraRig" type="Node3D" parent="."]
-script = ExtResource("5")
+script = ExtResource("7")
 
 [node name="HUD" type="CanvasLayer" parent="."]
 
 [node name="TelemetryPanel" type="PanelContainer" parent="HUD"]
 offset_left = 16.0
 offset_top = 14.0
-offset_right = 880.0
-offset_bottom = 126.0
+offset_right = 960.0
+offset_bottom = 148.0
 
 [node name="TelemetryLabel" type="Label" parent="HUD/TelemetryPanel"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 13
 text = "Yükleniyor..."
+
+[node name="PauseLayer" type="CanvasLayer" parent="."]
+process_mode = 3
+visible = false
+
+[node name="Dim" type="ColorRect" parent="PauseLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.06, 0.07, 0.65)
+
+[node name="Center" type="CenterContainer" parent="PauseLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="PauseLayer/Center"]
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="PauseLayer/Center/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="PauseLayer/Center/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PauseTitle" type="Label" parent="PauseLayer/Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Duraklatıldı (Pil Dinlendirme)"
+
+[node name="PerfSelect" type="OptionButton" parent="PauseLayer/Center/Panel/Margin/VBox"]
+layout_mode = 2
+
+[node name="ResumeBtn" type="Button" parent="PauseLayer/Center/Panel/Margin/VBox"]
+layout_mode = 2
+text = "Devam Et (ESC)"
+
+[node name="MenuBtn" type="Button" parent="PauseLayer/Center/Panel/Margin/VBox"]
+layout_mode = 2
+text = "Ana Menüye Dön"

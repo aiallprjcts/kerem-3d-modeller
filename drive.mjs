@@ -857,7 +857,7 @@ async function run() {
     rearMirror.attachTo(car, [0, eye[1] + 0.14, eye[2] + 0.36], [0, Math.PI, 0]);
     const seat = spec?.driverSeat ?? [0.08, 0.55, 0.22];
     driverRig.sit(spec);
-    driverRig.group.position.set(seat[0], Math.max(0.05, seat[1] - 0.58), seat[2]);
+    driverRig.group.position.set(seat[0], Math.max(-0.24, seat[1] - 0.64), seat[2]);
     driverRig.group.rotation.set(0, 0, 0);
     const px = spawnPos?.x ?? position.x;
     const pz = spawnPos?.y ?? position.y;
@@ -1248,7 +1248,7 @@ async function run() {
     aiTraffic = createAITrafficController({ streetSections: world.streetSections }, {
       minVehicles: 5,
       maxVehicles: 6,
-      onHorn: () => audio.tone(395, 0.26, 0.12),
+      onHorn: () => audio.horn('rvr', false),
     });
     aiTraffic.update(0.016, { x: position.x, z: position.y, heading, vx: 0, vz: 0 }, null, trafficLights);
     for (const tv of aiTraffic.getTrafficVehicles()) scene.add(tv.mesh);
@@ -1297,7 +1297,7 @@ async function run() {
     if (Math.abs(speed) > 0.2 || walking && walker.distanceTo(position) > 4) { interaction.textContent = 'Bagaj için dur ve araca yaklaş.'; return; }
     equipment.open = !equipment.open;
     interaction.textContent = equipment.open ? 'Bagaj açıldı.' : 'Bagaj kapandı.';
-    audio.effect('panel');
+    audio.doorSound(vehicleConfig.id, equipment.open, !walking && mode === 1);
   };
   ui('parcel').onclick = () => {
     if (shipment === 'idle') { delivery.textContent = 'Önce teslimat al.'; return; }
@@ -1327,9 +1327,17 @@ async function run() {
   }
   ui('headlights').onclick = toggleHeadlights;
 
+  let audioAutoStarted = false;
+  renderer.domElement.addEventListener('pointerdown', () => {
+    if (!audioAutoStarted && ui('audio')?.getAttribute('aria-pressed') === 'false') {
+      audioAutoStarted = true;
+      ui('audio').click();
+    }
+  }, { passive: true });
   addEventListener('keydown', event => {
     if (event.repeat || !garage.hidden || event.target.matches?.('input,select,textarea')) return;
     if (event.code === 'KeyL') { event.preventDefault(); toggleHeadlights(); return; }
+    if (event.code === 'KeyN' && !walking) { event.preventDefault(); audio.horn(vehicleConfig.id, mode === 1); return; }
     const id = { KeyZ: 'left-signal', KeyX: 'right-signal', KeyV: 'hazards', KeyB: 'hatch', KeyK: 'parcel' }[event.code];
     if (id) { event.preventDefault(); ui(id).click(); }
   });
@@ -1411,7 +1419,7 @@ async function run() {
     }
     const panel = code === 'KeyH' ? 2 : walker.clone().sub(position).dot(side) < 0 ? 0 : 1;
     interaction.textContent = panels.toggle(panel);
-    audio.effect('panel');
+    audio.doorSound(vehicleConfig.id, panels.isOpen(panel), false);
   };
   let previous = performance.now();
   const perf = { frames: 0, start: previous, windowFrames: 0, windowAt: previous };
@@ -1605,9 +1613,28 @@ async function run() {
       }
     } else if (!aircraft && !walking && realPhysics && vehicleSim) {
       altitude = pitchAngle = rollAngle = 0;
-      const wantReverse = throttle < 0 && speed <= 0.45;
-      const gasPedal = wantReverse ? Math.abs(throttle) : Math.max(0, throttle);
-      const brakePedal = (!wantReverse && throttle < 0) ? Math.abs(throttle) : 0;
+      let gasPedal = 0;
+      let brakePedal = 0;
+      let wantReverse = false;
+      if (throttle > 0) {
+        if (speed < -0.45) {
+          brakePedal = throttle;
+          wantReverse = true;
+        } else {
+          gasPedal = throttle;
+          wantReverse = false;
+        }
+      } else if (throttle < 0) {
+        if (speed > 0.45) {
+          brakePedal = Math.abs(throttle);
+          wantReverse = false;
+        } else {
+          gasPedal = Math.abs(throttle);
+          wantReverse = true;
+        }
+      } else {
+        wantReverse = vehicleSim.state.gear < 0 && speed <= 0.45;
+      }
       const halfLength = Math.max(1.2, rig.size.z / 2 - 0.06);
       const halfWidth = Math.max(0.7, rig.size.x / 2 - 0.05);
       const prevX = vehicleSim.state.x, prevZ = vehicleSim.state.z, prevH = vehicleSim.state.heading;
@@ -1801,7 +1828,7 @@ async function run() {
     const flash=Boolean(signal) && now%820<410;
     const left=flash && signal!=='right', right=flash && signal!=='left';
     ui('blink-left').classList.toggle('lit',left); ui('blink-right').classList.toggle('lit',right);
-    if(flash&&!flashPreviously) audio.tone(825,0.045,0.028);
+    if (signal && flash !== flashPreviously) audio.signalTick(vehicleConfig.id, flash, !walking && mode === 1);
     flashPreviously=flash;
     let clearance=Infinity;
     if(speed< -0.04 && !walking) {
@@ -1832,6 +1859,9 @@ async function run() {
       reverseLights: simState ? simState.reverseLights : speed < -0.04,
       headlights: headlightsOn,
       left, right,
+      signalLeft: signal === 'left' || signal === 'both',
+      signalRight: signal === 'right' || signal === 'both',
+      signalPhase: flash,
       hazards: signal === 'both',
       slipRatio: simState?.slipRatio ?? 0,
       suspension: simState?.suspension,
@@ -1855,7 +1885,15 @@ async function run() {
     // Şoför koltuğundaki eklemli karakter ve direksiyon elleri
     driverRig.group.visible = !walking && mode !== 1 && !aircraft;
     if (driverRig.group.visible) {
-      driverRig.steerHands(rig.steerPivot, steering * 2.4, vehicleConfig.id);
+      let wheelTarget = rig.steerPivot;
+      if (!wheelTarget) {
+        const spec = getVehicleSpec(vehicleConfig.id);
+        const seat = spec?.driverSeat ?? [0, 0.55, 0.2];
+        const eye = spec?.cameraEye ?? [0, 1.2, 0.3];
+        const wheelWorld = car.localToWorld(new T.Vector3(seat[0], (seat[1] + eye[1]) * 0.5 - 0.04, eye[2] + 0.30));
+        wheelTarget = { position: wheelWorld, rotation: car.getWorldQuaternion(new T.Quaternion()), radius: (spec?.steeringWheelHandOffset ?? 0.185) * 1.5 };
+      }
+      driverRig.steerHands(wheelTarget, steering * 2.4, vehicleConfig.id);
     }
 
     // Kokpit içi gerçek zamanlı dikiz aynası (sadece kokpit kamerasında aktif)

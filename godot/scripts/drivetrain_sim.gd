@@ -40,6 +40,10 @@ var _shift_cut := 0.0
 var _shift_cooldown := 0.0
 var _prev_up := false
 var _prev_down := false
+var _shift_up_factor := 0.74
+var _shift_up_gas := 0.18
+var _shift_cut_dur := 0.14
+var _shift_cd_dur := 0.45
 
 func configure(spec: Dictionary) -> void:
 	mass_kg = float(spec.get("mass_kg", 1290.0))
@@ -52,6 +56,16 @@ func configure(spec: Dictionary) -> void:
 	torque_curve = spec.get("torque_curve", [[750.0, 108.0], [4000.0, 154.0], [6500.0, 108.0]]).duplicate()
 	turbo_boost_bar = float(spec.get("turbo_boost_bar", 0.0))
 	tire_grip = float(spec.get("tire_grip", 1.0))
+	var vid := String(spec.get("id", "rvr")).to_lower()
+	match vid:
+		"kodiak":
+			_shift_up_factor = 0.62; _shift_up_gas = 0.16; _shift_cut_dur = 0.24; _shift_cd_dur = 0.60
+		"crafter":
+			_shift_up_factor = 0.64; _shift_up_gas = 0.18; _shift_cut_dur = 0.18; _shift_cd_dur = 0.50
+		"r34":
+			_shift_up_factor = 0.78; _shift_up_gas = 0.16; _shift_cut_dur = 0.11; _shift_cd_dur = 0.36
+		_:
+			_shift_up_factor = 0.74; _shift_up_gas = 0.18; _shift_cut_dur = 0.14; _shift_cd_dur = 0.45
 
 	var drive := String(spec.get("drive_type", "FWD")).to_upper()
 	var front_share := 0.0 if drive == "RWD" else (1.0 if drive == "FWD" else 0.5)
@@ -75,8 +89,8 @@ func shift_to(next_gear: int) -> void:
 	if next_gear == gear or next_gear < 1 or next_gear > gear_ratios.size() or _shift_cut > 0.0:
 		return
 	gear = next_gear
-	_shift_cut = 0.14
-	_shift_cooldown = 0.45
+	_shift_cut = _shift_cut_dur
+	_shift_cooldown = _shift_cd_dur
 
 func _torque_at(query_rpm: float) -> float:
 	if torque_curve.is_empty():
@@ -138,7 +152,7 @@ func step_drivetrain(
 	if not manual_mode and _shift_cooldown <= 0.0 and gear > 0:
 		var cur_total_ratio := float(gear_ratios[gear - 1]) * final_drive
 		var road_equiv_rpm := (maxf(0.0, forward_speed) / maxf(0.15, wheel_radius)) * cur_total_ratio * RPM_PER_RAD
-		if rpm > redline_rpm * (0.74 + 0.18 * gas) and road_equiv_rpm > redline_rpm * 0.62:
+		if rpm > redline_rpm * (_shift_up_factor + _shift_up_gas * gas) and road_equiv_rpm > redline_rpm * 0.62:
 			shift_to(gear + 1)
 		elif gear > 1 and road_equiv_rpm < redline_rpm * 0.30:
 			var prev_ratio := float(gear_ratios[gear - 2])

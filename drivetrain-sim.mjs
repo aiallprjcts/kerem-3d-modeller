@@ -35,12 +35,18 @@ export function createVehicleSim(spec = {}) {
     speed: 0, pitch: 0, roll: 0, chassisHeave: 0, rpm: idle, gear: 1, load: 0, boost: 0,
     wheelSpin: [0,0,0,0], suspension: Array(4).fill(rest), wheelLoads: Array(4).fill(mass*gravity/4),
     slipRatio: 0, slipAngle: 0, steerAngle: 0, brakeLights: false, reverseLights: false, absActive: false };
+  const shiftProfile = {
+    kodiak: { up: .62, upGas: .16, cut: .24, cooldown: .60 },
+    crafter: { up: .64, upGas: .18, cut: .18, cooldown: .50 },
+    r34: { up: .78, upGas: .16, cut: .11, cooldown: .36 },
+    yeti: { up: .70, upGas: .18, cut: .14, cooldown: .44 },
+  }[spec.id] ?? { up: .74, upGas: .18, cut: .14, cooldown: .45 };
   let omega = idle/rpmPerRad, cut = 0, cooldown = 0, ax = 0, az = 0, up = false, down = false;
   function shift(next) {
     if (next === s.gear || next < 1 || next > ratios.length || cut > 0) return;
     s.gear = next;
-    cut = .14;
-    cooldown = .45;
+    cut = shiftProfile.cut;
+    cooldown = shiftProfile.cooldown;
   }
   function integrate(h, u, mu, surface) {
     const gas = pedal(u.throttle), brake = pedal(u.brake), hand = pedal(u.handbrake);
@@ -49,7 +55,7 @@ export function createVehicleSim(spec = {}) {
     s.speed = forward;
     if (Math.abs(forward) < .6 && (u.reverse || s.gear < 0)) s.gear = u.reverse ? -1 : 1;
     if (!u.manual && cooldown <= 0 && s.gear > 0) {
-      if (s.rpm > red * (.74 + .18*gas)) shift(s.gear + 1);
+      if (s.rpm > red * (shiftProfile.up + shiftProfile.upGas*gas)) shift(s.gear + 1);
       else if (s.gear > 1 && s.rpm < red*.33 && s.rpm*ratios[s.gear-2]/ratios[s.gear-1] < red*.85) shift(s.gear - 1);
     }
     const ratio = (s.gear < 0 ? -ratios[0] : ratios[s.gear-1]) * final;

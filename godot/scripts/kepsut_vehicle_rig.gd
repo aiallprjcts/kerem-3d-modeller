@@ -7,6 +7,7 @@ extends RigidBody3D
 const GlbAssetLoaderRef = preload("res://scripts/glb_asset_loader.gd")
 const VehicleSpecsDbRef = preload("res://scripts/vehicle_specs_db.gd")
 const DrivetrainSimRef = preload("res://scripts/drivetrain_sim.gd")
+const VehicleAudioSynthRef = preload("res://scripts/vehicle_audio_synth.gd")
 
 @export_enum("rvr", "crafter", "r34", "kodiak") var vehicle_id := "rvr"
 @export var player_controlled := true
@@ -41,10 +42,21 @@ var _hood_pivot: Node3D = null
 var _hood_angle := 0.0
 var _door_channels: Dictionary = {} # channel_key -> {clip: Animation, tracks: Array[int], pos: float, target: float, speed: float}
 
-# Kamera ve G-kuvveti telemetrisi
+# Kamera, ışık, ses ve G-kuvveti telemetrisi
 var forward_speed_mps := 0.0
 var local_accel_smoothed := Vector3.ZERO
 var _prev_local_vel := Vector3.ZERO
+var inside_cabin := false
+var headlights_on := false
+var signal_mode := 0 # 0=Kapalı, 1=Sol, 2=Sağ, 3=Dörtlü
+var _signal_timer := 0.0
+var _signal_blink_on := false
+var _was_braking := false
+var _misfire_timer := 0.0
+
+var audio_synth: Node3D = null
+var _headlights: Array[SpotLight3D] = []
+var _turn_mats: Array[Dictionary] = [] # [{mat: BaseMaterial3D, left: bool}]
 
 # Dışarıdan test / AI sürüş girdisi (boş değilse klavye yerine kullanılır)
 var external_inputs: Dictionary = {}
@@ -98,10 +110,14 @@ func _setup_vehicle() -> void:
 	_bind_wheel_nodes()
 	_bind_steering_wheel()
 	_bind_fallback_hood()
+	_build_headlights()
+	_setup_audio()
 
 func _prepare_materials_and_glass() -> void:
 	var glass_keys: Array = spec.get("glass_keywords", [])
 	var hide_mats: Array = spec.get("hide_materials", [])
+	var turn_mats: Array = spec.get("turn_materials", [])
+	_turn_mats.clear()
 	for item in model_root.find_children("*", "MeshInstance3D", true, false):
 		var mi := item as MeshInstance3D
 		if mi.mesh == null:
@@ -120,6 +136,19 @@ func _prepare_materials_and_glass() -> void:
 				if m_name.containsn(String(hm)):
 					mi.visible = false
 					break
+			var mat_is_turn := false
+			for tm in turn_mats:
+				if m_name.containsn(String(tm)):
+					mat_is_turn = true
+					break
+			if mat_is_turn and mat is BaseMaterial3D:
+				var t_mat := (mat as BaseMaterial3D).duplicate() as BaseMaterial3D
+				t_mat.emission_enabled = true
+				t_mat.emission = Color(1.0, 0.52, 0.02)
+				t_mat.emission_energy_multiplier = 0.0
+				mi.set_surface_override_material(s_idx, t_mat)
+				var center_x := GlbAssetLoaderRef.compute_subtree_aabb_in_space(self, mi).get_center().x
+				_turn_mats.append({"mat": t_mat, "left": center_x > 0.0})
 			var mat_is_glass := node_is_glass
 			if not mat_is_glass and not m_name.is_empty():
 				for gk in glass_keys:
@@ -345,6 +374,46 @@ func _bind_wheel_nodes() -> void:
 				rp.reparent(r_spin, true)
 			_axle_pivots.append({"spin_node": r_spin, "base_y": rc.y, "front": false})
 
+	elif mode == "r34_four_corner" or mode == "kodiak_four_corner":
+		var candidates: Array[MeshInstance3D] = []
+		for item in model_root.find_children("*", "MeshInstance3D", true, false):
+			var mi := item as MeshInstance3D
+			var nm := String(mi.name)
+			if mode == "r34_four_corner" and (nm.begins_with("3DWheel ") or nm.contains("Wheel1A")):
+				candidates.append(mi)
+			elif mode == "kodiak_four_corner" and (nm.begins_with("tire_") or nm.begins_with("rim_")):
+				candidates.append(mi)
+		if candidates.is_empty():
+			return
+		var buckets := [[], [], [], []]
+		for mi in candidates:
+			var c := GlbAssetLoaderRef.compute_subtree_aabb_in_space(self, mi).get_center()
+			var slot_idx := (0 if c.x > 0.0 else 1) if c.z > 0.0 else (2 if c.x > 0.0 else 3)
+			buckets[slot_idx].append(mi)
+		var ordered_slots: Array[Dictionary] = [{}, {}, {}, {}]
+		var wr := float(spec.get("wheel_radius", 0.34))
+		for slot_idx in range(4):
+			var grp: Array = buckets[slot_idx]
+			if grp.is_empty():
+				continue
+			var combined := GlbAssetLoaderRef.compute_subtree_aabb_in_space(self, grp[0])
+			for k in range(1, grp.size()):
+				combined = combined.merge(GlbAssetLoaderRef.compute_subtree_aabb_in_space(self, grp[k]))
+			var c := combined.get_center()
+			var steer_pivot := Node3D.new()
+			var spin_pivot := Node3D.new()
+			steer_pivot.name = "WheelSteer_%d" % slot_idx
+			spin_pivot.name = "WheelSpin_%d" % slot_idx
+			add_child(steer_pivot)
+			steer_pivot.global_position = to_global(c)
+			steer_pivot.add_child(spin_pivot)
+			for gn in grp:
+				(gn as Node3D).reparent(spin_pivot, true)
+			_wheel_mounts[slot_idx] = Vector3(c.x, wr + _rest_length, c.z)
+			_rays[slot_idx].position = _wheel_mounts[slot_idx]
+			ordered_slots[slot_idx] = {"steer_node": steer_pivot, "spin_node": spin_pivot, "base_y": c.y, "front": slot_idx < 2}
+		_corner_pivots = ordered_slots
+
 func _bind_steering_wheel() -> void:
 	var prefixes: Array = spec.get("steering_prefixes", [])
 	if prefixes.is_empty():
@@ -386,6 +455,68 @@ func _bind_fallback_hood() -> void:
 	if hood_lining != null:
 		hood_lining.reparent(_hood_pivot, true)
 
+func _build_headlights() -> void:
+	_headlights.clear()
+	var aabb := GlbAssetLoaderRef.compute_subtree_aabb_in_space(self, model_root)
+	var half_w := maxf(0.45, aabb.size.x * 0.34)
+	var front_z := aabb.end.z - 0.08
+	var beam_y := aabb.position.y + aabb.size.y * 0.42
+	for side_sign in [1.0, -1.0]:
+		var spot := SpotLight3D.new()
+		spot.name = "Headlight_%s" % ("L" if side_sign > 0.0 else "R")
+		spot.position = Vector3(half_w * side_sign, beam_y, front_z)
+		spot.rotation_degrees = Vector3(-5.0, 180.0, 0.0) # +Z ileri bakar
+		spot.light_color = Color(1.0, 0.94, 0.80)
+		spot.light_energy = 0.0
+		spot.spot_range = 42.0
+		spot.spot_angle = 32.0
+		spot.shadow_enabled = false # Performans ve pil dostu
+		add_child(spot)
+		_headlights.append(spot)
+
+func _setup_audio() -> void:
+	audio_synth = VehicleAudioSynthRef.new()
+	audio_synth.name = "VehicleAudioSynth"
+	add_child(audio_synth)
+	audio_synth.call("set_vehicle", vehicle_id)
+
+func toggle_headlights() -> String:
+	headlights_on = not headlights_on
+	for spot in _headlights:
+		spot.light_energy = 3.5 if headlights_on else 0.0
+	last_interaction_text = "Farlar %s" % ("açıldı" if headlights_on else "kapandı")
+	return last_interaction_text
+
+func cycle_signal(target_mode: int) -> String:
+	signal_mode = 0 if signal_mode == target_mode else target_mode
+	_signal_timer = 0.0
+	_signal_blink_on = signal_mode != 0
+	if signal_mode != 0 and audio_synth != null:
+		audio_synth.call("play_signal_tick", true)
+	_apply_signal_visuals()
+	var labels := ["Sinyaller kapalı", "Sol sinyal açık", "Sağ sinyal açık", "Dörtlüler açık"]
+	last_interaction_text = labels[signal_mode]
+	return last_interaction_text
+
+func trigger_horn() -> void:
+	if audio_synth != null:
+		audio_synth.call("play_horn")
+
+func set_fault_mode(mode: int) -> String:
+	if audio_synth == null:
+		return "Ses motoru hazır değil"
+	last_interaction_text = String(audio_synth.call("set_fault", mode))
+	return last_interaction_text
+
+func _apply_signal_visuals() -> void:
+	var left_on := _signal_blink_on and (signal_mode == 1 or signal_mode == 3)
+	var right_on := _signal_blink_on and (signal_mode == 2 or signal_mode == 3)
+	for entry in _turn_mats:
+		var mat := entry["mat"] as BaseMaterial3D
+		var is_left := bool(entry["left"])
+		var active := left_on if is_left else right_on
+		mat.emission_energy_multiplier = 4.2 if active else 0.0
+
 func _set_channel_target(ch_key: String, open_state: bool) -> void:
 	if _door_channels.has(ch_key):
 		_door_channels[ch_key]["target"] = 1.0 if open_state else 0.0
@@ -419,18 +550,24 @@ func _step_door_channels(delta: float) -> void:
 func toggle_left_doors() -> String:
 	doors_open = not doors_open
 	_set_channel_target("left_door", doors_open)
+	if audio_synth != null:
+		audio_synth.call("play_door_sound", doors_open, false)
 	last_interaction_text = "Sol kapı %s" % ("açıldı" if doors_open else "kapandı")
 	return last_interaction_text
 
 func toggle_right_door() -> String:
 	right_door_open = not right_door_open
 	_set_channel_target("right_door", right_door_open)
+	if audio_synth != null:
+		audio_synth.call("play_door_sound", right_door_open, false)
 	last_interaction_text = "Sağ kapı %s" % ("açıldı" if right_door_open else "kapandı")
 	return last_interaction_text
 
 func toggle_hatch_or_hood() -> String:
 	hatch_open = not hatch_open
 	_set_channel_target("hatch", hatch_open)
+	if audio_synth != null:
+		audio_synth.call("play_door_sound", hatch_open, false)
 	last_interaction_text = "Bagaj/Kaput %s" % ("açıldı" if hatch_open else "kapandı")
 	return last_interaction_text
 
@@ -440,6 +577,8 @@ func toggle_sliding_door() -> String:
 		return last_interaction_text
 	sliding_door_open = not sliding_door_open
 	_set_channel_target("sliding", sliding_door_open)
+	if audio_synth != null:
+		audio_synth.call("play_door_sound", sliding_door_open, true)
 	last_interaction_text = "Sürgülü yolcu kapısı %s" % ("açıldı" if sliding_door_open else "kapandı")
 	return last_interaction_text
 
@@ -580,6 +719,30 @@ func _physics_process(delta: float) -> void:
 	var speed_len := linear_velocity.length()
 	if speed_len > 0.1:
 		apply_central_force(-linear_velocity.normalized() * (0.44 * speed_len * speed_len))
+
+	# Kodiak havalı fren tahliyesi + Tekleme arızası şasi titreşimi + Ses/Sinyal güncellemesi
+	var is_braking := bool(drivetrain.brake_lights)
+	if _was_braking and not is_braking and vehicle_id == "kodiak" and audio_synth != null:
+		audio_synth.call("play_air_brake")
+	_was_braking = is_braking
+
+	if audio_synth != null:
+		audio_synth.set("active_audio", player_controlled)
+		audio_synth.call("update_telemetry", drivetrain.rpm, drivetrain.throttle_load, drivetrain.boost_bar, forward_speed_mps, drivetrain.slip_ratio_peak, inside_cabin)
+		if player_controlled and int(audio_synth.get("fault_mode")) == 1:
+			_misfire_timer += delta
+			if _misfire_timer >= 0.14:
+				_misfire_timer = 0.0
+				apply_torque(fwd_axis * (mass * 1.45))
+
+	if signal_mode != 0:
+		_signal_timer += delta
+		if _signal_timer >= 0.41:
+			_signal_timer -= 0.41
+			_signal_blink_on = not _signal_blink_on
+			_apply_signal_visuals()
+			if player_controlled and audio_synth != null:
+				audio_synth.call("play_signal_tick", _signal_blink_on)
 
 	_update_visual_articulation(delta)
 

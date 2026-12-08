@@ -16,9 +16,9 @@ export class EngineVoice {
   configure(p) {
     const old=this.t; this.t={...old,...p};
     if(old.id!==this.t.id) {
-      this.order=this.t.id==='r34' ? six : this.t.id==='kodiak' ? eight : four;
+      this.order=this.t.id==='r34' || this.t.id==='kodiak' ? six : four;
       this.diesel=['kodiak','crafter'].includes(this.t.id);
-      this.turbo=this.diesel || this.t.id==='r34';
+      this.turbo=this.diesel || this.t.id==='r34' || this.t.id==='yeti';
       this.firing=0; this.delay.fill(0); this.burn=this.snap=this.pipe=this.pop=this.flutter=0;
     }
     if((old.load||0)-(this.t.load||0)>.16) {
@@ -36,7 +36,7 @@ export class EngineVoice {
     const targetRpm=Math.max(0,Math.min(14500,Number(t.rpm) || 800));
     const load=unit(t.load), spool=unit((t.rpmPct ?? 24)/100), ab=unit(t.afterburner);
     const slip=unit((Math.abs(t.slipRatio||0)-.07)*2.8)*unit(Math.abs(t.speed||0)/4);
-    const delay=Math.min(this.delay.length-1,Math.round(sr*(this.diesel ? .0118 : this.order===six ? .0071 : .0088)));
+    const delay=Math.min(this.delay.length-1,Math.round(sr*(t.id==='kodiak' ? .0138 : this.diesel ? .0118 : this.order===six ? .0071 : .0088)));
     const release=Math.exp(-1/(sr*.0038)), attack=Math.exp(-1/(sr*.0006));
     const relax=1-Math.exp(-1/(sr*.035)), bassK=1-Math.exp(-tau*110/sr);
     const slipK=2*Math.sin(Math.PI*(730+slip*570)/sr);
@@ -59,8 +59,10 @@ export class EngineVoice {
         if(this.phase>=this.spacing) {
           this.phase-=this.spacing;
           const cylinder=this.order[this.firing++%this.order.length];
-          this.spacing=1+n*(.008+.018*(1-this.load));
-          const pulse=(.25+.85*this.load)*(1+.085*Math.cos(cylinder*2.21)+.045*n);
+          const rough = t.id==='vaz' ? .028 : .018;
+          this.spacing=1+n*(.008+rough*(1-this.load));
+          const mivec = (t.id==='rvr' && this.rpm>3800) ? 1 + .16*unit((this.rpm-3800)/2400) : 1;
+          const pulse=(.25+.85*this.load)*mivec*(1+.085*Math.cos(cylinder*2.21)+.045*n);
           this.burn+=pulse; this.snap+=pulse; this.knockPhase=0;
           if(this.pop>.12 && n>.12) {this.burn+=this.pop*2; this.pop*=.45;}
         }

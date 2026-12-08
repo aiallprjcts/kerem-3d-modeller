@@ -41,7 +41,49 @@ static func load_glb_scene(repo_relative_path: String) -> Node3D:
 		return null
 
 	_convert_importer_meshes_inplace(generated)
+	_optimize_loaded_scene(generated)
 	return generated
+
+## Yüklenen GLB sahnesinde pil/VRAM/ısınma optimizasyonu uygular (yeni mesh üretmez):
+## - Küçük detay parçalarında gölge hesaplamasını kapatır (Cast Shadow = Off)
+## - Uzaktaki nesneler için LOD ve görünürlük mesafesi sınırlar
+## - 1024 px üstündeki dokuları VRAM dostu 1024x1024 sınırına indirger
+static func _optimize_loaded_scene(root_node: Node3D) -> void:
+	var resized_textures := {}
+	for item in root_node.find_children("*", "MeshInstance3D", true, false):
+		var mi := item as MeshInstance3D
+		if mi.mesh == null:
+			continue
+		mi.lod_bias = 0.65
+		mi.visibility_range_end = 160.0
+		var box_size := mi.get_aabb().size
+		var max_dim := maxf(box_size.x, maxf(box_size.y, box_size.z))
+		if max_dim < 0.45:
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		for s_idx in range(mi.mesh.get_surface_count()):
+			var mat := mi.get_active_material(s_idx)
+			if not (mat is BaseMaterial3D):
+				continue
+			var bm := mat as BaseMaterial3D
+			for prop in ["albedo_texture", "normal_texture", "roughness_texture", "metallic_texture", "emission_texture"]:
+				var tex: Variant = bm.get(prop)
+				if tex is Texture2D:
+					var t2d := tex as Texture2D
+					var rid_key := t2d.get_instance_id()
+					if resized_textures.has(rid_key):
+						continue
+					var w := t2d.get_width()
+					var h := t2d.get_height()
+					if w > 1024 or h > 1024:
+						var img := t2d.get_image()
+						if img != null and not img.is_empty():
+							var scale_f := 1024.0 / float(maxi(w, h))
+							var nw := maxi(1, int(round(float(w) * scale_f)))
+							var nh := maxi(1, int(round(float(h) * scale_f)))
+							img.resize(nw, nh, Image.INTERPOLATE_BILINEAR)
+							var new_tex := ImageTexture.create_from_image(img)
+							bm.set(prop, new_tex)
+							resized_textures[rid_key] = true
 
 ## Editör derlemelerinde GLTFDocument, ImporterMeshInstance3D döndürebilir.
 ## Düğüm adını ve hiyerarşi sırasını birebir koruyarak MeshInstance3D'ye çevirir;
